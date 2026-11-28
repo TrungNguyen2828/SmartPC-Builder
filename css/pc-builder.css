@@ -1,0 +1,676 @@
+/* =========================================
+   1. MAIN BUILDER PAGE LAYOUT
+   ========================================= */
+.builder-main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 24px 70px 24px;
+    min-height: calc(100vh - 220px);
+}
+
+.builder-header {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.page-title {
+    font-size: 34px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.page-subtitle {
+    font-size: 16px;
+    color: #64748b;
+}
+
+.builder-container {
+    display: grid;
+    grid-template-columns: minmax(0, 2.1fr) minmax(320px, 1fr);
+    gap: 28px;
+    align-items: start;
+}
+
+/* =========================================
+   2. COMPONENT ROWS & FIXED BUTTON ALIGNMENT
+   ========================================= */
+.component-list {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 24px 28px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+}
+
+.builder-row {
+    display: grid;
+    grid-template-columns: 165px minmax(0, 1fr) 144px;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.builder-slot-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.builder-slot-label i {
+    width: 22px;
+    text-align: center;
+    color: #2563eb;
+    font-size: 17px;
+}
+
+.builder-slot-selected {
+    min-width: 0;
+}
+
+.placeholder-text {
+    color: #94a3b8;
+    font-style: italic;
+    font-size: 14px;
+}
+
+.selected-part-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.selected-part-thumb {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 4px;
+    background-color: #ffffff;
+    flex-shrink: 0;
+}
+
+.selected-part-details {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.selected-part-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.selected-part-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.selected-part-price {
+    color: #dc2626;
+    font-weight: 700;
+}
+
+.selected-part-spec {
+    background-color: #f1f5f9;
+    color: #475569;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.builder-slot-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    width: 144px;
+}
+
+.btn-choose {
+    width: 98px;
+    height: 38px;
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-choose:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-choose.btn-change {
+    background-color: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+}
+
+.btn-choose.btn-change:hover {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+.btn-remove-slot {
+    width: 38px;
+    height: 38px;
+    background-color: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    border-radius: 7px;
+    font-size: 15px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-remove-slot:hover {
+    background-color: #ef4444;
+    color: #ffffff;
+}
+
+.is-hidden {
+    display: none !important;
+}
+
+/* Compatibility Reference Guide */
+.compat-guide-card {
+    margin-top: 22px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #2563eb;
+    border-radius: 10px;
+    padding: 16px 18px;
+}
+
+.compat-guide-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.compat-guide-list {
+    padding-left: 18px;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.compat-guide-list li {
+    margin-bottom: 4px;
+}
+
+/* =========================================
+   3. SUMMARY SIDEBAR & COMPATIBILITY STATUS
+   ========================================= */
+.summary-section {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    position: sticky;
+    top: 96px;
+}
+
+.summary-section h3 {
+    font-size: 19px;
+    font-weight: 800;
+    color: #0f172a;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid #2563eb;
+}
+
+.power-stats {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.power-stat-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #334155;
+}
+
+.power-stat-row strong {
+    color: #0f172a;
+}
+
+.compat-status-box {
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    border: 1px solid transparent;
+}
+
+.compat-status-header {
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.compat-status-list {
+    padding-left: 18px;
+    line-height: 1.5;
+}
+
+.compat-neutral {
+    background-color: #f8fafc;
+    border-color: #cbd5e1;
+    color: #475569;
+}
+
+.compat-ok {
+    background-color: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #065f46;
+}
+
+.compat-warn {
+    background-color: #fffbeb;
+    border-color: #fde68a;
+    color: #92400e;
+}
+
+.compat-error {
+    background-color: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+}
+
+.total-price {
+    font-size: 26px;
+    font-weight: 800;
+    color: #dc2626;
+    margin-bottom: 18px;
+}
+
+.summary-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-checkout {
+    width: 100%;
+    padding: 13px 16px;
+    background-color: #10b981;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-checkout:hover {
+    background-color: #059669;
+}
+
+.btn-clear-build {
+    width: 100%;
+    padding: 10px 16px;
+    background-color: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-clear-build:hover {
+    background-color: #fee2e2;
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+/* =========================================
+   4. COMPONENT SELECTION MODAL
+   ========================================= */
+.builder-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background-color: rgba(15, 23, 42, 0.6);
+    padding: 24px 16px;
+}
+
+.builder-modal.is-open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.builder-modal-content {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 840px;
+    max-height: 86vh;
+    border-radius: 14px;
+    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.28);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.builder-modal-header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.builder-modal-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.modal-compat-hint {
+    font-size: 13px;
+    color: #93c5fd;
+}
+
+.modal-close-btn {
+    background: none;
+    border: none;
+    color: #cbd5e1;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.modal-close-btn:hover {
+    color: #ffffff;
+}
+
+.modal-controls {
+    padding: 14px 24px;
+    background-color: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.modal-search-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 9px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+}
+
+.modal-search-input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.modal-filter-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+}
+
+.modal-filter-toggle input {
+    width: 16px;
+    height: 16px;
+    accent-color: #2563eb;
+}
+
+.builder-modal-list {
+    padding: 18px 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.modal-empty-msg {
+    text-align: center;
+    color: #64748b;
+    padding: 36px 16px;
+    font-size: 14px;
+}
+
+/* Fixed 3-Column Grid Inside Modal So All "Select" Buttons Align Vertically */
+.modal-product-item {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr) 110px;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background-color: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.modal-product-item:hover {
+    border-color: #93c5fd;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+}
+
+.modal-product-item.item-incompatible {
+    background-color: #fffafa;
+    border-color: #fecaca;
+}
+
+.modal-product-thumb {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+    border: 1px solid #f1f5f9;
+    border-radius: 8px;
+    padding: 4px;
+    background-color: #ffffff;
+}
+
+.modal-product-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.modal-product-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.modal-product-brand {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.modal-product-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.modal-product-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12px;
+}
+
+.modal-spec-pill {
+    background-color: #f1f5f9;
+    color: #334155;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.modal-stock-in {
+    color: #15803d;
+    font-weight: 600;
+}
+
+.modal-stock-preorder {
+    color: #b45309;
+    font-weight: 600;
+}
+
+.modal-stock-out {
+    color: #dc2626;
+    font-weight: 700;
+}
+
+.compat-pill {
+    display: inline-block;
+    width: fit-content;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.compat-pill-ok {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.compat-pill-warn {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.compat-pill-bad {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.modal-product-price {
+    font-size: 16px;
+    font-weight: 800;
+    color: #dc2626;
+}
+
+.modal-product-action {
+    width: 110px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-select-part {
+    width: 100%;
+    height: 38px;
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-select-part:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-select-part:disabled {
+    background-color: #cbd5e1;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   5. RESPONSIVE BREAKPOINTS
+   ========================================= */
+@media (max-width: 960px) {
+    .builder-container {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-section {
+        position: static;
+    }
+}
+
+@media (max-width: 640px) {
+    .builder-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .builder-slot-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .modal-product-item {
+        grid-template-columns: 60px 1fr;
+    }
+
+    .modal-product-action {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+}

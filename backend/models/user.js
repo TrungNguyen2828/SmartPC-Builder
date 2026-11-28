@@ -1,27 +1,32 @@
 const mongoose = require('mongoose');
 
 const UserSchema = new mongoose.Schema({
-    email: { 
-        type: String, 
-        required: true, 
-        unique: true // Ensure no duplicate emails
+    email: {
+        type: String,
+        required: true,
+        unique: true
     },
-    password: { 
-        type: String, 
-        required: true 
+    password: {
+        type: String,
+        required: true
     },
-    fullname: { // FIXED: Changed from 'username' to 'fullname' to match Frontend UI
-        type: String, 
-        default: '' 
+    fullname: {
+        type: String,
+        default: ''
     },
-    phone: { 
-        type: String, 
-        default: '' 
+    phone: {
+        type: String,
+        default: ''
     },
-    address: { 
-        type: String, 
-        default: '' 
+    address: {
+        type: String,
+        default: ''
+    },
+    role: {
+        type: String,
+        default: 'customer',
+        enum: ['customer', 'user', 'staff', 'admin']
     }
 }, { timestamps: true });
 
-module.exports = mongoose.model('User', UserSchema);
+module.exports = mongoose.model('user', UserSchema);

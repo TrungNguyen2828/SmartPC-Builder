@@ -1,123 +1,150 @@
-/* Reset some basic elements */
+/* =========================================
+   1. RESET & BASE LAYOUT
+   ========================================= */
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f4f7f6;
-    color: #333;
+    background-color: #f8fafc;
+    color: #1e293b;
+    line-height: 1.5;
 }
 
-/* Header */
+/* =========================================
+   2. HEADER NAVIGATION
+   ========================================= */
 .profile-header {
-    background-color: #0f172a;
-    padding: 15px 0;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    background-color: #ffffff;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 900;
 }
 
 .header-container {
-    max-width: 1100px;
+    max-width: 1280px;
     margin: 0 auto;
+    padding: 16px 24px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 20px;
 }
 
-.logo {
-    color: #38bdf8;
+.header-container .logo {
     font-size: 22px;
-    font-weight: bold;
+    font-weight: 800;
+    color: #2563eb;
     text-decoration: none;
 }
 
-.back-link {
-    color: white;
+.header-container .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #334155;
     text-decoration: none;
-    font-size: 15px;
-    transition: color 0.3s;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    background-color: #f1f5f9;
+    transition: all 0.2s ease;
 }
 
-.back-link:hover {
-    color: #38bdf8;
+.header-container .back-link:hover {
+    background-color: #2563eb;
+    color: #ffffff;
 }
 
-/* Layout Wrapper */
+/* =========================================
+   3. PAGE WRAPPER & CARDS
+   ========================================= */
 .profile-page-wrapper {
+    max-width: 1280px;
+    margin: 32px auto;
+    padding: 0 24px 50px 24px;
     display: flex;
-    max-width: 1100px;
-    margin: 40px auto;
-    gap: 30px;
-    padding: 0 20px;
     align-items: flex-start;
+    gap: 28px;
 }
 
-/* Left Column (Profile Info) */
 .profile-container {
+    flex: 1;
+    min-width: 320px;
     background-color: #ffffff;
-    width: 35%; /* Takes up 35% of the space */
-    padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
 }
 
-/* Right Column (Orders) */
-.orders-container {
-    background-color: #ffffff;
-    width: 65%; /* Takes up 65% of the space */
-    padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-}
-
-h2 {
-    color: #1e293b;
-    margin-bottom: 25px;
-    font-size: 22px;
-    border-bottom: 2px solid #f1f5f9;
-    padding-bottom: 10px;
-}
-
-/* Form styling (Kept yours perfectly intact) */
-.form-group {
-    margin-bottom: 20px;
+.profile-right-column {
+    flex: 2;
+    min-width: 0;
     display: flex;
     flex-direction: column;
+    gap: 24px;
+}
+
+.orders-container {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.profile-container h2,
+.orders-container h2 {
+    font-size: 20px;
+    color: #0f172a;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+/* =========================================
+   4. PROFILE FORM STYLES
+   ========================================= */
+.form-group {
+    margin-bottom: 16px;
 }
 
 .form-group label {
+    display: block;
+    font-size: 13px;
     font-weight: 600;
-    margin-bottom: 8px;
-    color: #475569;
-    font-size: 14px;
+    color: #334155;
+    margin-bottom: 6px;
 }
 
-.form-group input, .form-group textarea {
-    padding: 12px;
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 11px 13px;
     border: 1px solid #cbd5e1;
-    border-radius: 4px;
-    font-size: 15px;
-    transition: border-color 0.3s ease;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #1e293b;
+    background-color: #ffffff;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.form-group input:focus, .form-group textarea:focus {
-    outline: none;
+.form-group input:focus,
+.form-group textarea:focus {
     border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
 .form-group input[readonly] {
-    background-color: #e2e8f0 !important;
+    background-color: #f1f5f9;
     color: #64748b;
     cursor: not-allowed;
-    border-color: #cbd5e1;
-}
-
-.form-group textarea {
-    resize: vertical;
-    min-height: 100px;
 }
 
 .btn-save {
@@ -126,19 +153,33 @@ h2 {
     background-color: #2563eb;
     color: #ffffff;
     border: none;
-    border-radius: 4px;
-    font-size: 16px;
-    font-weight: bold;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 700;
     cursor: pointer;
-    transition: background-color 0.3s ease;
-    margin-top: 10px;
+    transition: background-color 0.2s ease;
+    margin-top: 6px;
 }
 
 .btn-save:hover {
     background-color: #1d4ed8;
 }
 
-/* Order Table Styling */
+/* =========================================
+   5. ORDER TABLE, PAYMENT LOG & CANCELLATION POLICY
+   ========================================= */
+.cancellation-policy-banner {
+    background-color: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-left: 4px solid #2563eb;
+    color: #1e3a8a;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
 .table-responsive {
     overflow-x: auto;
 }
@@ -148,39 +189,446 @@ h2 {
     border-collapse: collapse;
 }
 
-.order-table th, .order-table td {
-    padding: 15px;
+.order-table th,
+.order-table td {
+    padding: 14px 12px;
     text-align: left;
     border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
 }
 
 .order-table th {
     background-color: #f8fafc;
     color: #475569;
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
 }
 
-.order-table td {
-    color: #1e293b;
-    font-size: 15px;
+.orders-status-msg {
+    text-align: center;
+    color: #64748b;
+    padding: 24px;
+    font-size: 14px;
+}
+
+.orders-error-msg {
+    text-align: center;
+    color: #dc2626;
+    padding: 24px;
+    font-size: 14px;
+}
+
+.order-id-text {
+    font-weight: 700;
+    color: #0f172a;
+    display: block;
+    font-size: 14px;
+}
+
+.order-date-text {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.payment-summary-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 13px;
+}
+
+.payment-method-text {
+    font-weight: 600;
+    color: #334155;
+}
+
+.payment-status-pill {
+    display: inline-block;
+    width: fit-content;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.pay-paid {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.pay-partial {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.pay-unpaid {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+.pay-refund {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.qr-ref-mini {
+    font-family: monospace;
+    font-size: 11px;
+    color: #2563eb;
+}
+
+.order-total-cell {
+    color: #dc2626;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
 .status-badge {
-    padding: 6px 12px;
-    border-radius: 20px;
-    color: white;
-    font-size: 12px;
-    font-weight: bold;
     display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
-/* Responsive for mobile */
-@media (max-width: 768px) {
+.badge-pending { background-color: #64748b; }
+.badge-processing { background-color: #f59e0b; }
+.badge-shipped { background-color: #3b82f6; }
+.badge-delivered { background-color: #10b981; }
+.badge-cancelled { background-color: #ef4444; }
+
+.order-actions-cell {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.btn-order-detail,
+.btn-order-ask,
+.btn-order-cancel {
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-order-detail {
+    background-color: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+}
+
+.btn-order-detail:hover {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+.btn-order-ask {
+    background-color: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+
+.btn-order-ask:hover {
+    background-color: #10b981;
+    color: #ffffff;
+}
+
+.btn-order-cancel {
+    background-color: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+
+.btn-order-cancel:hover {
+    background-color: #ef4444;
+    color: #ffffff;
+}
+
+.cancel-locked-tag {
+    font-size: 11px;
+    color: #94a3b8;
+    font-style: italic;
+}
+
+/* =========================================
+   6. SUPPORT & ORDER INQUIRY HISTORY
+   ========================================= */
+.user-support-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.support-ticket-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px 16px;
+    background-color: #f8fafc;
+}
+
+.support-ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.support-ticket-title {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 14px;
+}
+
+.support-ticket-meta {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+.support-ticket-message {
+    font-size: 13px;
+    color: #334155;
+    margin-bottom: 10px;
+}
+
+.support-ticket-reply {
+    background-color: #eff6ff;
+    border-left: 3px solid #2563eb;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #1e3a8a;
+}
+
+/* =========================================
+   7. PROFILE MODALS
+   ========================================= */
+.profile-modal {
+    display: none;
+    position: fixed;
+    z-index: 1100;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.55);
+    padding: 30px 16px;
+    overflow-y: auto;
+}
+
+.profile-modal.is-open {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-modal-content {
+    background-color: #ffffff;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 650px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.profile-modal-small {
+    max-width: 460px;
+}
+
+.profile-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 22px;
+    background-color: #0f172a;
+    color: #ffffff;
+}
+
+.profile-modal-close {
+    background: none;
+    border: none;
+    color: #cbd5e1;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.profile-modal-close:hover {
+    color: #ffffff;
+}
+
+.profile-modal-body {
+    padding: 22px;
+    max-height: 75vh;
+    overflow-y: auto;
+}
+
+.detail-section {
+    margin-bottom: 20px;
+}
+
+.detail-section h4 {
+    font-size: 15px;
+    color: #0f172a;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.detail-item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+}
+
+.detail-item-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.detail-item-thumb {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 3px;
+}
+
+.detail-payment-box {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.detail-payment-line {
+    display: flex;
+    justify-content: space-between;
+}
+
+.payment-log-entry {
+    padding: 10px 12px;
+    background-color: #f8fafc;
+    border-left: 3px solid #2563eb;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.payment-log-top {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.payment-log-meta {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.cancel-notice-box {
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.cancel-order-info {
+    font-size: 14px;
+    color: #334155;
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+.cancel-select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: #ffffff;
+}
+
+.cancel-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.btn-modal-secondary {
+    padding: 10px 16px;
+    background-color: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-modal-primary {
+    padding: 10px 16px;
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-modal-primary:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-modal-primary:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.btn-modal-danger {
+    padding: 10px 16px;
+    background-color: #ef4444;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-modal-danger:hover {
+    background-color: #dc2626;
+}
+
+/* Responsive Layout */
+@media (max-width: 960px) {
     .profile-page-wrapper {
         flex-direction: column;
     }
-    .profile-container, .orders-container {
+
+    .profile-container,
+    .profile-right-column {
         width: 100%;
     }
 }

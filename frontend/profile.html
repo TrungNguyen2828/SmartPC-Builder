@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Profile - SmartPC Builder</title>
-    <link rel="stylesheet" href="../css/profile.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/profile.css">
+    <link rel="stylesheet" href="../css/notify.css">
 </head>
 <body>
 
-    <!-- Header Navigation (Back to Home) -->
+    <!-- Header Navigation -->
     <header class="profile-header">
         <div class="header-container">
             <a href="home.html" class="logo">SmartPC Builder</a>
@@ -17,60 +18,153 @@
         </div>
     </header>
 
-    <div class="profile-page-wrapper">
-        
-        <!-- Left Column: User Details (Your original code, wrapped in a card) -->
-        <div class="profile-container">
+    <main class="profile-page-wrapper" id="profileMainContent">
+
+        <!-- Left Column: Account Details -->
+        <section class="profile-container">
             <h2>Account Details</h2>
             <form id="profileForm">
-                
                 <div class="form-group">
-                    <label>Email Address (Cannot be changed):</label>
+                    <label for="email">Email Address (Cannot be changed):</label>
                     <input type="email" id="email" readonly>
                 </div>
 
                 <div class="form-group">
-                    <label>Full Name:</label>
+                    <label for="username">Full Name:</label>
                     <input type="text" id="username" placeholder="Enter your name">
                 </div>
 
                 <div class="form-group">
-                    <label>Phone Number:</label>
+                    <label for="phone">Phone Number:</label>
                     <input type="tel" id="phone" placeholder="Enter your phone number">
                 </div>
 
                 <div class="form-group">
-                    <label>Address:</label>
-                    <textarea id="address" placeholder="Enter your address"></textarea>
+                    <label for="address">Address:</label>
+                    <textarea id="address" rows="3" placeholder="Enter your address"></textarea>
                 </div>
 
                 <button type="submit" class="btn-save">Save Changes</button>
             </form>
+        </section>
+
+        <!-- Right Column: Order History + Support Inquiries -->
+        <div class="profile-right-column">
+            <section class="orders-container">
+                <h2>My Order &amp; Payment History</h2>
+
+                <div class="cancellation-policy-banner">
+                    <strong><i class="fa-solid fa-circle-info"></i> Cancellation Policy:</strong>
+                    Orders can only be cancelled directly while in <strong>Pending</strong> status. Any QR deposit paid on a cancelled order is automatically queued for refund within 3–5 business days. Once an order moves to <strong>Processing</strong> or <strong>Shipped</strong>, self-cancellation is locked — use the <strong>Ask</strong> button to contact support.
+                </div>
+
+                <div class="table-responsive">
+                    <table class="order-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID &amp; Date</th>
+                                <th>Payment &amp; QR Ref</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userOrdersBody">
+                            <tr>
+                                <td colspan="5" class="orders-status-msg">Loading your orders...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Customer Support & Order Inquiry History -->
+            <section class="orders-container support-history-section">
+                <h2>My Support &amp; Order Inquiries</h2>
+                <div id="userSupportList" class="user-support-list">
+                    <p class="orders-status-msg">Loading your support inquiries...</p>
+                </div>
+            </section>
         </div>
 
-        <!-- Right Column: Order History -->
-        <div class="orders-container">
-            <h2>My Order History</h2>
-            <div class="table-responsive">
-                <table class="order-table">
-                    <thead>
-                        <tr>
-                            <th>Order ID</th>
-                            <th>Date</th>
-                            <th>Total</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-                    <tbody id="userOrdersBody">
-                        <!-- Orders will be injected here by JS -->
-                        <tr><td colspan="4" style="text-align: center; padding: 20px;">Loading your orders...</td></tr>
-                    </tbody>
-                </table>
+    </main>
+
+    <!-- MODAL 1: ORDER DETAILS & PAYMENT TRANSACTION HISTORY -->
+    <div id="order-detail-modal" class="profile-modal">
+        <div class="profile-modal-content">
+            <div class="profile-modal-header">
+                <h3 id="detail-modal-title">Order Details</h3>
+                <button type="button" id="closeDetailModalBtn" class="profile-modal-close" aria-label="Close modal">&times;</button>
             </div>
+            <div id="detail-modal-body" class="profile-modal-body"></div>
         </div>
-
     </div>
 
+    <!-- MODAL 2: CANCEL ORDER CONFIRMATION -->
+    <div id="cancel-order-modal" class="profile-modal">
+        <div class="profile-modal-content profile-modal-small">
+            <div class="profile-modal-header">
+                <h3>Cancel Order</h3>
+                <button type="button" id="closeCancelModalBtn" class="profile-modal-close" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="profile-modal-body">
+                <p id="cancel-order-info" class="cancel-order-info"></p>
+                <div class="form-group">
+                    <label for="cancel-reason-select">Reason for cancellation:</label>
+                    <select id="cancel-reason-select" class="cancel-select">
+                        <option value="Changed my mind">Changed my mind</option>
+                        <option value="Want to modify PC components">Want to modify PC components</option>
+                        <option value="Found a better alternative">Found a better alternative</option>
+                        <option value="Incorrect shipping information">Incorrect shipping information</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="cancel-reason-note">Additional note (Optional):</label>
+                    <textarea id="cancel-reason-note" rows="2" placeholder="Add any additional details..."></textarea>
+                </div>
+                <div class="cancel-modal-actions">
+                    <button type="button" id="dismissCancelBtn" class="btn-modal-secondary">Keep Order</button>
+                    <button type="button" id="confirmCancelOrderBtn" class="btn-modal-danger">Confirm Cancellation</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: ASK ABOUT AN ORDER -->
+    <div id="order-inquiry-modal" class="profile-modal">
+        <div class="profile-modal-content profile-modal-small">
+            <div class="profile-modal-header">
+                <h3>Ask About Your Order</h3>
+                <button type="button" id="closeInquiryModalBtn" class="profile-modal-close" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="profile-modal-body">
+                <p id="inquiry-order-label" class="cancel-order-info"></p>
+                <form id="orderInquiryForm">
+                    <div class="form-group">
+                        <label for="inquiry-topic">Topic:</label>
+                        <select id="inquiry-topic" class="cancel-select">
+                            <option value="Delivery & Shipping Time">Delivery &amp; Shipping Time</option>
+                            <option value="QR Deposit & Payment Verification">QR Deposit &amp; Payment Verification</option>
+                            <option value="Modify Components or Address">Modify Components or Address</option>
+                            <option value="Cancellation / Refund Request">Cancellation / Refund Request</option>
+                            <option value="Warranty & Technical Support">Warranty &amp; Technical Support</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="inquiry-message">Your Question:</label>
+                        <textarea id="inquiry-message" rows="4" placeholder="Describe your question about this order..." required></textarea>
+                    </div>
+                    <div class="cancel-modal-actions">
+                        <button type="button" id="cancelInquiryBtn" class="btn-modal-secondary">Close</button>
+                        <button type="submit" id="submitInquiryBtn" class="btn-modal-primary">Send to Support</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/notify.js"></script>
     <script src="js/profile.js"></script>
 </body>
 </html>

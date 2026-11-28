@@ -4,27 +4,45 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SmartPC Builder - Shopping Cart</title>
-    
+
     <!-- FontAwesome Icon Library -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Link to external CSS -->
+
+    <!-- External CSS -->
     <link rel="stylesheet" href="../css/home.css">
+    <link rel="stylesheet" href="../css/cart.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/back-to-top.css">
+    <link rel="stylesheet" href="../css/notify.css">
 </head>
 <body>
 
     <!-- 1. HEADER / NAVBAR -->
     <header class="navbar">
-        <div class="logo">SmartPC Builder</div>
-        
+        <a href="home.html" class="logo">SmartPC Builder</a>
+
+        <!-- Global Search Bar -->
+        <div class="nav-search-wrapper">
+            <form id="navbarSearchForm" class="nav-search-form" autocomplete="off">
+                <i class="fa-solid fa-magnifying-glass nav-search-icon"></i>
+                <input type="text" id="navbarSearchInput" class="nav-search-input" placeholder="Search parts, brands, sockets...">
+                <button type="submit" class="nav-search-btn">Search</button>
+            </form>
+            <div id="navbarSearchDropdown" class="nav-search-dropdown"></div>
+        </div>
+
         <div class="nav-right">
-            <!-- Navigation Links -->
             <ul class="nav-links">
                 <li><a href="home.html">Home</a></li>
+                <li><a href="category.html?type=All" class="category-link">All Categories</a></li>
+                <li><a href="category.html?type=CPU" class="category-link">CPU</a></li>
+                <li><a href="category.html?type=Mainboard" class="category-link">Mainboard</a></li>
+                <li><a href="category.html?type=RAM" class="category-link">RAM</a></li>
+                <li><a href="category.html?type=VGA" class="category-link">VGA (GPU)</a></li>
+                <li><a href="category.html?type=Power%20Supply" class="category-link">Power Supply</a></li>
                 <li><a href="pc-builder.html">Build PC</a></li>
             </ul>
-            
-            <!-- Guest Menu (Visible when logged out) -->
+
             <div id="guest-menu" class="guest-menu">
                 <div class="guest-avatar-container">
                     <i class="fa-regular fa-user guest-icon"></i>
@@ -39,13 +57,13 @@
                 </div>
             </div>
 
-            <!-- User Menu (Visible when logged in) -->
-            <div id="user-menu" class="user-menu" style="display: none;">
+            <div id="user-menu" class="user-menu">
                 <div class="avatar-container">
-                    <img src="" alt="User Avatar" class="user-avatar" id="userAvatar">
+                    <img src="https://ui-avatars.com/api/?name=User&background=2563eb&color=fff" alt="User Avatar" class="user-avatar" id="userAvatar">
                     <span id="userNameDisplay" class="user-name-display"></span>
                     <div class="dropdown-menu">
                         <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+                        <a href="admin.html" id="adminMenuLink"><i class="fa-solid fa-gear"></i> Admin Panel</a>
                         <a href="#" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
                     </div>
                 </div>
@@ -56,69 +74,219 @@
     <!-- 2. MAIN CART CONTENT -->
     <main class="cart-main">
         <h2 class="page-title">Your Shopping Cart</h2>
-        
+
         <div class="cart-container">
-            <!-- Left Column: Cart Items -->
-            <div class="cart-items-section">
+            <section class="cart-items-section">
                 <div class="cart-items-header">
                     <div class="header-product">Product Details</div>
                     <div class="header-price">Price</div>
                     <div class="header-qty">Quantity</div>
                     <div class="header-action"></div>
                 </div>
-                
-                <!-- Items will be generated here by JavaScript -->
-                <div id="cart-items-container">
-                    <!-- Loading placeholder -->
-                    <p style="text-align: center; padding: 20px;">Checking your cart...</p>
-                </div>
-            </div>
 
-            <!-- Right Column: Order Summary -->
-            <div class="summary-section">
+                <div id="cart-items-container">
+                    <p class="cart-loading-text">Checking your cart...</p>
+                </div>
+            </section>
+
+            <aside class="summary-section">
                 <h3>Order Summary</h3>
-                <div style="display: flex; justify-content: space-between; margin: 15px 0; color: #64748b;">
+
+                <div class="summary-line">
                     <span>Subtotal:</span>
-                    <span style="font-weight: bold; color: #333;">$<span id="cart-subtotal">0</span></span>
+                    <span class="summary-value">$<span id="cart-subtotal">0</span></span>
                 </div>
-                <div style="display: flex; justify-content: space-between; margin: 15px 0; color: #64748b; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px;">
+                <div class="summary-line summary-line-divider">
                     <span>Tax (10%):</span>
-                    <span style="font-weight: bold; color: #333;">$<span id="cart-tax">0</span></span>
+                    <span class="summary-value">$<span id="cart-tax">0</span></span>
                 </div>
-                
-                <div class="total-price" style="display: flex; justify-content: space-between; align-items: center;">
-                    <span style="font-size: 1.2rem; color: #1e293b;">Total:</span>
+
+                <div class="total-price cart-total-row">
+                    <span class="cart-total-label">Total:</span>
                     <span>$<span id="cart-total">0</span></span>
                 </div>
-                
-                <button class="btn-checkout" onclick="proceedToCheckout()" style="margin-top: 10px;">Proceed to Checkout</button>
-                <a href="home.html" style="display: block; text-align: center; margin-top: 15px; color: var(--primary-color); text-decoration: none; font-weight: 500;">Continue Shopping</a>
-            </div>
+
+                <div id="dynamic-payment-section" class="dynamic-payment-section"></div>
+
+                <div class="policy-mini-box">
+                    <p><strong><i class="fa-solid fa-shield-halved"></i> Order Policies:</strong></p>
+                    <ul>
+                        <li>Orders <strong>&ge; $1,000</strong> require a mandatory <strong>30% deposit</strong> via QR Bank Transfer.</li>
+                        <li>Free cancellation is available while order status is <strong>Pending</strong>.</li>
+                    </ul>
+                </div>
+
+                <button type="button" id="checkoutBtn" class="btn-checkout">Proceed to Checkout</button>
+                <a href="home.html" class="continue-shopping-link">Continue Shopping</a>
+            </aside>
         </div>
     </main>
 
-    <!-- 3. FOOTER -->
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-logo">
-                <h3>SmartPC Builder</h3>
-                <p>Your ultimate destination for building custom, high-performance PCs.</p>
+    <!-- 3. QR CODE PAYMENT MODAL -->
+    <div id="qr-payment-modal" class="qr-modal">
+        <div class="qr-modal-content">
+            <div class="qr-modal-header">
+                <h3><i class="fa-solid fa-qrcode"></i> QR Code Bank Transfer</h3>
+                <button type="button" id="closeQrModalBtn" class="qr-close-btn" aria-label="Close QR modal">&times;</button>
             </div>
-            <div class="footer-links">
-                <h4>Quick Links</h4>
-                <ul>
-                    <li><a href="home.html">Home</a></li>
-                    <li><a href="pc-builder.html">Build PC</a></li>
-                    <li><a href="#">Support</a></li>
-                </ul>
+
+            <div class="qr-modal-body">
+                <p class="qr-instruction">Scan the QR code below using your banking app to complete payment. Your transaction reference will be saved to your order history.</p>
+
+                <div class="qr-image-wrapper">
+                    <img id="qr-code-img" src="" alt="Payment QR Code" class="qr-code-img">
+                </div>
+
+                <div class="qr-bank-details">
+                    <div class="qr-detail-row">
+                        <span>Bank Name:</span>
+                        <strong>Vietcombank (VCB)</strong>
+                    </div>
+                    <div class="qr-detail-row">
+                        <span>Account Holder:</span>
+                        <strong>SMARTPC BUILDER CO., LTD</strong>
+                    </div>
+                    <div class="qr-detail-row">
+                        <span>Account Number:</span>
+                        <strong>1029 3847 5600</strong>
+                    </div>
+                    <div class="qr-detail-row">
+                        <span>Payment Type:</span>
+                        <strong id="qr-payment-type">30% Deposit</strong>
+                    </div>
+                    <div class="qr-detail-row qr-amount-row">
+                        <span>Amount Due Now:</span>
+                        <strong id="qr-amount-due">$0</strong>
+                    </div>
+                    <div class="qr-detail-row">
+                        <span>Transfer Reference:</span>
+                        <strong id="qr-transfer-ref" class="qr-ref-badge">SPC-000000</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="qr-modal-footer">
+                <button type="button" id="cancelQrBtn" class="btn-qr-cancel">Cancel</button>
+                <button type="button" id="confirmQrPaymentBtn" class="btn-qr-confirm">
+                    <i class="fa-solid fa-circle-check"></i> I Have Completed Payment
+                </button>
             </div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2024 SmartPC Builder. All rights reserved.</p>
+    </div>
+
+    <!-- 4. PROFESSIONAL 4-COLUMN FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="home.html" class="footer-brand-logo">
+                        <i class="fa-solid fa-desktop"></i> SmartPC Builder
+                    </a>
+                    <p class="footer-brand-desc">
+                        Your ultimate destination for building custom, high-performance gaming PCs and professional workstations with real-time compatibility verification.
+                    </p>
+                    <div class="footer-guarantee-pill">
+                        <i class="fa-solid fa-shield-halved"></i> 100% Genuine Hardware Guaranteed
+                    </div>
+                    <div class="footer-socials">
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Shop &amp; Builder</h4>
+                    <ul class="footer-nav-list">
+                        <li><a href="pc-builder.html"><i class="fa-solid fa-chevron-right"></i> Custom PC Builder</a></li>
+                        <li><a href="category.html?type=All"><i class="fa-solid fa-chevron-right"></i> All Components</a></li>
+                        <li><a href="category.html?type=CPU"><i class="fa-solid fa-chevron-right"></i> Processors (CPU)</a></li>
+                        <li><a href="category.html?type=Mainboard"><i class="fa-solid fa-chevron-right"></i> Motherboards</a></li>
+                        <li><a href="category.html?type=VGA"><i class="fa-solid fa-chevron-right"></i> Graphics Cards (VGA)</a></li>
+                        <li><a href="category.html?type=Power%20Supply"><i class="fa-solid fa-chevron-right"></i> Power Supplies (PSU)</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Customer Care</h4>
+                    <ul class="footer-nav-list">
+                        <li><a href="profile.html"><i class="fa-solid fa-chevron-right"></i> Order History &amp; Tracking</a></li>
+                        <li><a href="cart.html"><i class="fa-solid fa-chevron-right"></i> Shopping Cart</a></li>
+                        <li><a href="#" data-footer-policy="deposit"><i class="fa-solid fa-chevron-right"></i> 30% QR Deposit Policy</a></li>
+                        <li><a href="#" data-footer-policy="warranty"><i class="fa-solid fa-chevron-right"></i> 36-Month Official Warranty</a></li>
+                        <li><a href="#" data-footer-policy="shipping"><i class="fa-solid fa-chevron-right"></i> Shipping &amp; Free Cancellation</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="footer-contact-list">
+                        <li class="footer-contact-item">
+                            <span class="footer-contact-icon"><i class="fa-solid fa-location-dot"></i></span>
+                            <div>
+                                <span class="footer-contact-label">Showroom Address</span>
+                                <span>160 30/4 Street, Ninh Kieu District, Can Tho City, Vietnam</span>
+                            </div>
+                        </li>
+                        <li class="footer-contact-item">
+                            <span class="footer-contact-icon"><i class="fa-solid fa-phone-volume"></i></span>
+                            <div>
+                                <span class="footer-contact-label">Sales &amp; Tech Hotline</span>
+                                <a href="tel:+8418006868">+84 1800-6868 (Toll-Free)</a>
+                            </div>
+                        </li>
+                        <li class="footer-contact-item">
+                            <span class="footer-contact-icon"><i class="fa-solid fa-envelope"></i></span>
+                            <div>
+                                <span class="footer-contact-label">Support Email</span>
+                                <a href="mailto:support@smartpcbuilder.com">support@smartpcbuilder.com</a>
+                            </div>
+                        </li>
+                        <li class="footer-contact-item">
+                            <span class="footer-contact-icon"><i class="fa-regular fa-clock"></i></span>
+                            <div>
+                                <span class="footer-contact-label">Working Hours</span>
+                                <span>Mon – Sun: 8:00 AM – 9:00 PM</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-partners-bar">
+                <span class="footer-partners-title">Authorized Hardware Partner:</span>
+                <span class="footer-partner-chip">INTEL</span>
+                <span class="footer-partner-chip">AMD</span>
+                <span class="footer-partner-chip">NVIDIA</span>
+                <span class="footer-partner-chip">ASUS</span>
+                <span class="footer-partner-chip">MSI</span>
+                <span class="footer-partner-chip">GIGABYTE</span>
+                <span class="footer-partner-chip">CORSAIR</span>
+            </div>
+
+            <div class="footer-bottom-bar">
+                <p>&copy; 2026 SmartPC Builder. All rights reserved.</p>
+                <div class="footer-payment-badges">
+                    <span class="payment-method-pill"><i class="fa-solid fa-qrcode"></i> QR Bank Transfer</span>
+                    <span class="payment-method-pill"><i class="fa-solid fa-truck-fast"></i> Cash on Delivery (COD)</span>
+                    <span class="payment-method-pill"><i class="fa-brands fa-cc-visa"></i> Visa</span>
+                    <span class="payment-method-pill"><i class="fa-brands fa-cc-mastercard"></i> MasterCard</span>
+                </div>
+            </div>
         </div>
     </footer>
 
-    <!-- JS script -->
+    <!-- 5. BACK TO TOP BUTTON -->
+    <button type="button" id="backToTopBtn" class="back-to-top-btn" title="Back to Top" aria-label="Scroll back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- External JS -->
+    <script src="js/notify.js"></script>
+    <script src="js/navbar-search.js"></script>
+    <script src="js/footer.js"></script>
+    <script src="js/back-to-top.js"></script>
     <script src="js/cart.js"></script>
 
 </body>

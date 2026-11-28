@@ -1,0 +1,27 @@
+/* =========================================
+   CATEGORY PAGE DEDICATED STYLES
+   ========================================= */
+.category-main {
+    min-height: 74vh;
+}
+
+.search-active-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 720px;
+    margin: 0 auto 24px auto;
+    padding: 12px 18px;
+    background-color: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    color: #1e3a8a;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.brand-filter-section {
+    max-width: 100%;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}

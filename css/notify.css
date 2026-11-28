@@ -1,0 +1,292 @@
+/* =========================================
+   SMARTPC BUILDER CUSTOM POPUP & TOAST UI
+   ========================================= */
+.sp-toast-container {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 100000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 390px;
+    width: calc(100vw - 32px);
+    pointer-events: none;
+}
+
+.sp-toast {
+    pointer-events: auto;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 15px 16px 18px 16px;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16);
+    overflow: hidden;
+    animation: spToastSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.sp-toast.is-leaving {
+    animation: spToastSlideOut 0.25s ease forwards;
+}
+
+.sp-toast-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.sp-toast-success .sp-toast-icon {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.sp-toast-error .sp-toast-icon {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.sp-toast-warning .sp-toast-icon {
+    background-color: #fef3c7;
+    color: #d97706;
+}
+
+.sp-toast-info .sp-toast-icon {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.sp-toast-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.sp-toast-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 3px;
+    line-height: 1.3;
+}
+
+.sp-toast-message {
+    font-size: 13.5px;
+    color: #475569;
+    line-height: 1.45;
+    word-break: break-word;
+}
+
+.sp-toast-close {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 2px;
+    transition: color 0.2s ease;
+}
+
+.sp-toast-close:hover {
+    color: #0f172a;
+}
+
+.sp-toast-progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3.5px;
+    width: 100%;
+    transform-origin: left center;
+    animation: spToastTimer 3.4s linear forwards;
+}
+
+.sp-toast-success .sp-toast-progress { background-color: #10b981; }
+.sp-toast-error .sp-toast-progress { background-color: #ef4444; }
+.sp-toast-warning .sp-toast-progress { background-color: #f59e0b; }
+.sp-toast-info .sp-toast-progress { background-color: #2563eb; }
+
+/* =========================================
+   CENTERED POPUP MODAL & CONFIRM DIALOG
+   ========================================= */
+.sp-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100001;
+    background-color: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: spBackdropFade 0.2s ease forwards;
+}
+
+.sp-modal-card {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 430px;
+    border-radius: 16px;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    text-align: center;
+    padding: 28px 26px 24px 26px;
+    animation: spModalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.sp-modal-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #2563eb;
+    background-color: #eff6ff;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+}
+
+.sp-modal-icon {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    margin: 0 auto 16px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+}
+
+.sp-modal-icon.is-success {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.sp-modal-icon.is-error {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.sp-modal-icon.is-warning {
+    background-color: #fef3c7;
+    color: #d97706;
+}
+
+.sp-modal-icon.is-info {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.sp-modal-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.sp-modal-message {
+    font-size: 14.5px;
+    color: #475569;
+    line-height: 1.6;
+    white-space: pre-line;
+    margin-bottom: 24px;
+}
+
+.sp-modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.sp-btn {
+    flex: 1;
+    padding: 11px 18px;
+    border-radius: 9px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.sp-btn:active {
+    transform: scale(0.98);
+}
+
+.sp-btn-primary {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+.sp-btn-primary:hover {
+    background-color: #1d4ed8;
+}
+
+.sp-btn-success {
+    background-color: #10b981;
+    color: #ffffff;
+}
+
+.sp-btn-success:hover {
+    background-color: #059669;
+}
+
+.sp-btn-danger {
+    background-color: #ef4444;
+    color: #ffffff;
+}
+
+.sp-btn-danger:hover {
+    background-color: #dc2626;
+}
+
+.sp-btn-cancel {
+    background-color: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+}
+
+.sp-btn-cancel:hover {
+    background-color: #e2e8f0;
+}
+
+.sp-page-hidden {
+    visibility: hidden;
+}
+
+@keyframes spToastSlideIn {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes spToastSlideOut {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(40px); }
+}
+
+@keyframes spToastTimer {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
+
+@keyframes spBackdropFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes spModalPop {
+    from { opacity: 0; transform: scale(0.92) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}

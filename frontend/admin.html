@@ -3,28 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - SmartPC Builder</title>
-    <link rel="stylesheet" href="../css/admin.css">
+    <title>Admin &amp; Staff Dashboard - SmartPC Builder</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/notify.css">
 </head>
 <body>
 
-    <div class="dashboard-layout">
+    <div class="dashboard-layout" id="dashboardLayout">
         <!-- Sidebar Navigation -->
         <aside class="sidebar">
             <div class="sidebar-header">
                 <h2>SmartPC Admin</h2>
+                <span id="currentRoleBadge" class="sidebar-role-badge">ADMINISTRATOR</span>
             </div>
             <ul class="sidebar-menu">
-                <!-- Tách làm 3 menu riêng biệt -->
-                <li class="menu-item active" data-target="inventory-section">
+                <li class="menu-item active" data-target="inventory-section" data-role="admin">
                     📦 Product Inventory
                 </li>
-                <li class="menu-item" data-target="add-product-section">
+                <li class="menu-item" data-target="add-product-section" data-role="admin">
                     ➕ Add/Update Product
                 </li>
-                <li class="menu-item" data-target="orders-section">
+                <li class="menu-item" data-target="orders-section" data-role="staff">
                     🛒 Orders Management
+                </li>
+                <li class="menu-item" data-target="support-section" data-role="staff">
+                    💬 Customer Support
+                </li>
+                <li class="menu-item" data-target="users-section" data-role="admin">
+                    🛡️ User &amp; Role Management
                 </li>
             </ul>
             <div class="sidebar-footer">
@@ -34,35 +41,126 @@
 
         <!-- Main Content Area -->
         <main class="main-content">
-            
-            <!-- ========================================== -->
-            <!-- SECTION 1: PRODUCT INVENTORY (Active by default) -->
-            <!-- ========================================== -->
+
+            <!-- GLOBAL KPI SUMMARY CARDS (REVENUE HIDDEN FOR STAFF) -->
+            <div class="kpi-summary-wrapper">
+                <div class="kpi-grid" id="kpiSummaryGrid">
+                    <!-- Card 1: Total Revenue (Admin Only) -->
+                    <div class="kpi-card kpi-card-clickable" id="kpiCardRevenue" data-role="admin" title="View revenue orders">
+                        <div class="kpi-icon-box kpi-icon-revenue">
+                            <i class="fa-solid fa-sack-dollar"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Total Revenue</span>
+                            <div class="kpi-value" id="kpiRevenueValue">$0</div>
+                            <span class="kpi-subtext" id="kpiRevenueSub">Calculating revenue...</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Active Orders (Admin & Staff) -->
+                    <div class="kpi-card kpi-card-clickable" id="kpiCardOrders" title="Jump to Active Orders queue">
+                        <div class="kpi-icon-box kpi-icon-orders">
+                            <i class="fa-solid fa-cart-flatbed"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Active Orders</span>
+                            <div class="kpi-value" id="kpiActiveOrdersValue">0</div>
+                            <span class="kpi-subtext" id="kpiActiveOrdersSub">Loading order queue...</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Low Stock Alert (Admin & Staff) -->
+                    <div class="kpi-card kpi-card-clickable" id="kpiCardStock" title="Filter low-stock components">
+                        <div class="kpi-icon-box kpi-icon-stock">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Low Stock Alert</span>
+                            <div class="kpi-value" id="kpiLowStockValue">0</div>
+                            <span class="kpi-subtext" id="kpiLowStockSub">Checking inventory...</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Open Inquiries (Admin & Staff) -->
+                    <div class="kpi-card kpi-card-clickable" id="kpiCardSupport" title="Open Customer Support Center">
+                        <div class="kpi-icon-box kpi-icon-support">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Open Inquiries</span>
+                            <div class="kpi-value" id="kpiOpenTicketsValue">0</div>
+                            <span class="kpi-subtext" id="kpiOpenTicketsSub">Checking support inbox...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 1: PRODUCT INVENTORY (ADMIN ONLY) -->
             <section id="inventory-section" class="content-section active-section">
                 <div class="admin-wrapper">
                     <div class="table-container">
                         <h2>Product Inventory</h2>
-                        <table class="product-table">
-                            <thead>
-                                <tr>
-                                    <th>Image</th>
-                                    <th>Name</th>
-                                    <th>Category</th>
-                                    <th>Price</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="productListBody">
-                                <!-- Data injected by JS -->
-                            </tbody>
-                        </table>
+
+                        <!-- Inventory Filter Tabs, Category Dropdown & Instant Search Toolbar -->
+                        <div class="inventory-toolbar">
+                            <div class="order-filter-tabs" id="inventoryFilterTabs">
+                                <button type="button" class="order-tab-btn inv-tab-btn active-order-tab" data-inv-tab="all">
+                                    All <span class="order-tab-count" id="count-inv-all">0</span>
+                                </button>
+                                <button type="button" class="order-tab-btn inv-tab-btn" id="invLowStockTabBtn" data-inv-tab="low-stock">
+                                    <i class="fa-solid fa-triangle-exclamation"></i> Low &amp; Out of Stock <span class="order-tab-count" id="count-inv-low">0</span>
+                                </button>
+                                <button type="button" class="order-tab-btn inv-tab-btn" data-inv-tab="out-of-stock">
+                                    Out of Stock <span class="order-tab-count" id="count-inv-out">0</span>
+                                </button>
+                                <button type="button" class="order-tab-btn inv-tab-btn" data-inv-tab="hot">
+                                    🔥 Hot <span class="order-tab-count" id="count-inv-hot">0</span>
+                                </button>
+                                <button type="button" class="order-tab-btn inv-tab-btn" data-inv-tab="preorder">
+                                    Pre-order <span class="order-tab-count" id="count-inv-preorder">0</span>
+                                </button>
+                            </div>
+
+                            <div class="inventory-filter-controls">
+                                <select id="inventoryCategoryFilter" class="inventory-category-select" aria-label="Filter by component category">
+                                    <option value="all">All Categories</option>
+                                    <option value="CPU">CPU</option>
+                                    <option value="Mainboard">Mainboard</option>
+                                    <option value="RAM">RAM</option>
+                                    <option value="VGA">VGA (GPU)</option>
+                                    <option value="Power Supply">Power Supply</option>
+                                </select>
+
+                                <div class="order-search-box">
+                                    <i class="fa-solid fa-magnifying-glass order-search-icon"></i>
+                                    <input type="text" id="inventorySearchInput" class="order-search-input" placeholder="Search name, brand, socket, DDR...">
+                                    <button type="button" id="clearInventorySearchBtn" class="order-search-clear is-hidden-role" title="Clear search">&times;</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="table-scroll">
+                            <table class="product-table">
+                                <thead>
+                                    <tr>
+                                        <th>Image</th>
+                                        <th>Name</th>
+                                        <th>Brand</th>
+                                        <th>Category</th>
+                                        <th>Price</th>
+                                        <th>Stock &amp; Status</th>
+                                        <th>Hot Product</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productListBody"></tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <!-- ========================================== -->
-            <!-- SECTION 2: ADD / UPDATE PRODUCT -->
-            <!-- ========================================== -->
+            <!-- SECTION 2: ADD / UPDATE PRODUCT (ADMIN ONLY) -->
             <section id="add-product-section" class="content-section">
                 <div class="admin-wrapper">
                     <div class="admin-container">
@@ -70,29 +168,110 @@
                         <form id="addProductForm">
                             <div class="form-group">
                                 <label for="add-name">Product Name</label>
-                                <input type="text" id="add-name" placeholder="e.g., Intel Core i9-13900K" required>
+                                <input type="text" id="add-name" placeholder="e.g., Intel Core i9-14900K" required>
                             </div>
-                            
-                            <div class="form-group">
-                                <label for="add-category">Category</label>
-                                <input type="text" id="add-category" placeholder="e.g., CPU, RAM, VGA" required>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="add-brand">Brand</label>
+                                    <input type="text" id="add-brand" list="brand-options" placeholder="e.g., ASUS, MSI, Intel, AMD" required>
+                                    <datalist id="brand-options">
+                                        <option value="ASUS"></option>
+                                        <option value="MSI"></option>
+                                        <option value="Gigabyte"></option>
+                                        <option value="Intel"></option>
+                                        <option value="AMD"></option>
+                                        <option value="Corsair"></option>
+                                        <option value="Kingston"></option>
+                                        <option value="G.Skill"></option>
+                                        <option value="Seasonic"></option>
+                                        <option value="Cooler Master"></option>
+                                    </datalist>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="add-category">Category</label>
+                                    <input type="text" id="add-category" list="category-options" placeholder="e.g., CPU, Mainboard, RAM, VGA" required>
+                                    <datalist id="category-options">
+                                        <option value="CPU"></option>
+                                        <option value="Mainboard"></option>
+                                        <option value="RAM"></option>
+                                        <option value="VGA"></option>
+                                        <option value="Power Supply"></option>
+                                    </datalist>
+                                </div>
                             </div>
-                            
-                            <div class="form-group">
-                                <label for="add-price">Price ($)</label>
-                                <input type="number" id="add-price" placeholder="e.g., 550" required>
+
+                            <div class="form-row-3">
+                                <div class="form-group">
+                                    <label for="add-price">Price ($)</label>
+                                    <input type="number" id="add-price" min="0" step="any" placeholder="e.g., 550" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="add-stock">Stock Quantity</label>
+                                    <input type="number" id="add-stock" min="0" step="1" value="10" placeholder="e.g., 15" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="add-availability">Availability</label>
+                                    <select id="add-availability">
+                                        <option value="In Stock">In Stock</option>
+                                        <option value="Pre-order">Pre-order</option>
+                                    </select>
+                                </div>
                             </div>
-                            
+
                             <div class="form-group">
-                                <label>Product Image</label>
-                                <input type="url" id="add-image-url" placeholder="Paste Image URL here (e.g., https://...)">
+                                <label for="add-lead-time">Estimated Delivery / Wait Time</label>
+                                <input type="text" id="add-lead-time" value="1-2 business days" placeholder="e.g., 1-2 business days or 5-7 business days" required>
+                            </div>
+
+                            <div class="compat-box">
+                                <h3 class="form-section-title">Compatibility Specifications (For PC Builder)</h3>
+                                <div class="form-row-3">
+                                    <div class="form-group">
+                                        <label for="add-socket">Socket (CPU / Mainboard)</label>
+                                        <input type="text" id="add-socket" list="socket-options" placeholder="e.g., LGA1700, AM5">
+                                        <datalist id="socket-options">
+                                            <option value="LGA1700"></option>
+                                            <option value="LGA1851"></option>
+                                            <option value="AM4"></option>
+                                            <option value="AM5"></option>
+                                        </datalist>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="add-ram-type">RAM Type (Mainboard / RAM)</label>
+                                        <select id="add-ram-type">
+                                            <option value="">Not Applicable</option>
+                                            <option value="DDR4">DDR4</option>
+                                            <option value="DDR5">DDR5</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="add-wattage">Wattage / TDP (W)</label>
+                                        <input type="number" id="add-wattage" min="0" step="1" value="0" placeholder="e.g., 125 or 850">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="add-image-url">Product Image</label>
+                                <input type="text" id="add-image-url" placeholder="Paste Image URL here (e.g., https://...)">
                                 <div class="or-divider">— OR —</div>
                                 <input type="file" id="add-image-file" accept="image/*" class="file-input">
                             </div>
-                            
+
                             <div class="form-group">
                                 <label for="add-description">Description</label>
                                 <textarea id="add-description" placeholder="Enter product description here..." rows="3" required></textarea>
+                            </div>
+
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="add-is-hot" name="isHot">
+                                <label for="add-is-hot">Mark as Hot Product (Display on Home Page)</label>
                             </div>
 
                             <button type="submit" class="btn-submit">Save Product</button>
@@ -101,29 +280,106 @@
                 </div>
             </section>
 
-            <!-- ========================================== -->
-            <!-- SECTION 3: ORDERS MANAGEMENT -->
-            <!-- ========================================== -->
+            <!-- SECTION 3: ORDERS MANAGEMENT (ADMIN & STAFF) -->
             <section id="orders-section" class="content-section">
                 <div class="admin-wrapper">
                     <div class="table-container">
                         <h2>Order List</h2>
-                        <table class="product-table">
-                            <thead>
-                                <tr>
-                                    <th>Order ID</th>
-                                    <th>Customer</th>
-                                    <th>Total Price</th>
-                                    <th>Status</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="orderListBody">
-                                <tr>
-                                    <td colspan="5" class="empty-message">No orders yet or still loading...</td>
-                                </tr>
-                            </tbody>
-                        </table>
+
+                        <!-- Workspace Policy Banner -->
+                        <div class="orders-policy-note" id="ordersPolicyBanner">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>
+                                Click <strong>Details</strong> on any order to inspect purchased components, customer shipping address, and QR payment logs. Resolved orders (<strong>Delivered</strong> / <strong>Cancelled</strong>) can be moved to <strong>Archived</strong> while preserving customer 36-month warranty records.
+                                <strong id="adminDeletePolicyHint">Permanent Delete is restricted to Administrators for unpaid Cancelled orders.</strong>
+                            </span>
+                        </div>
+
+                        <!-- Filter Tabs & Instant Search Toolbar -->
+                        <div class="orders-toolbar">
+                            <div class="order-filter-tabs" id="orderFilterTabs">
+                                <button type="button" class="order-tab-btn ord-tab-btn active-order-tab" data-order-tab="active">
+                                    Active <span class="order-tab-count" id="count-tab-active">0</span>
+                                </button>
+                                <button type="button" class="order-tab-btn ord-tab-btn" data-order-tab="delivered">
+                                    Delivered <span class="order-tab-count" id="count-tab-delivered">0</span>
+                                </button>
+                                <button type="button" class="order-tab-btn ord-tab-btn" data-order-tab="cancelled">
+                                    Cancelled <span class="order-tab-count" id="count-tab-cancelled">0</span>
+                                </button>
+                                <button type="button" class="order-tab-btn ord-tab-btn" data-order-tab="all">
+                                    All Non-Archived <span class="order-tab-count" id="count-tab-all">0</span>
+                                </button>
+                                <button type="button" class="order-tab-btn ord-tab-btn" data-order-tab="archived">
+                                    <i class="fa-solid fa-box-archive"></i> Archived <span class="order-tab-count" id="count-tab-archived">0</span>
+                                </button>
+                            </div>
+
+                            <div class="order-search-box">
+                                <i class="fa-solid fa-magnifying-glass order-search-icon"></i>
+                                <input type="text" id="orderSearchInput" class="order-search-input" placeholder="Search #OrderID, customer, SPC ref...">
+                                <button type="button" id="clearOrderSearchBtn" class="order-search-clear is-hidden-role" title="Clear search">&times;</button>
+                            </div>
+                        </div>
+
+                        <div class="table-scroll">
+                            <table class="product-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Payment &amp; Deposit</th>
+                                        <th>Total Price</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="orderListBody">
+                                    <tr>
+                                        <td colspan="6" class="empty-message">No orders yet or still loading...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: CUSTOMER SUPPORT CENTER (ADMIN & STAFF) -->
+            <section id="support-section" class="content-section">
+                <div class="admin-wrapper">
+                    <div class="table-container">
+                        <h2>Customer Support Center</h2>
+                        <div id="supportTicketList" class="support-admin-list">
+                            <p class="empty-message">Loading support tickets...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: USER & ROLE MANAGEMENT (ADMIN ONLY) -->
+            <section id="users-section" class="content-section">
+                <div class="admin-wrapper">
+                    <div class="table-container">
+                        <h2>User &amp; Role Management</h2>
+                        <div class="table-scroll">
+                            <table class="product-table">
+                                <thead>
+                                    <tr>
+                                        <th>Full Name</th>
+                                        <th>Email</th>
+                                        <th>Current Role</th>
+                                        <th>Assign Role</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="userListBody">
+                                    <tr>
+                                        <td colspan="5" class="empty-message">Loading user accounts...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -131,6 +387,29 @@
         </main>
     </div>
 
+    <!-- ORDER DETAILS & PACKING SLIP MODAL (ADMIN & STAFF) -->
+    <div id="adminOrderDetailModal" class="admin-order-modal">
+        <div class="admin-order-modal-card">
+            <div class="admin-order-modal-header">
+                <div class="admin-modal-title-group">
+                    <h3 id="adminOrderModalTitle">Order Details</h3>
+                    <span id="adminOrderModalStatusBadge" class="modal-order-status-pill">Pending</span>
+                </div>
+                <button type="button" id="closeAdminOrderModalBtn" class="admin-order-modal-close" aria-label="Close order details">&times;</button>
+            </div>
+
+            <div id="adminOrderModalBody" class="admin-order-modal-body"></div>
+
+            <div class="admin-order-modal-footer">
+                <button type="button" id="printOrderSlipBtn" class="btn-print-slip">
+                    <i class="fa-solid fa-print"></i> Print Packing Slip
+                </button>
+                <button type="button" id="dismissAdminOrderModalBtn" class="btn-close-modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/notify.js"></script>
     <script src="js/admin.js"></script>
 </body>
 </html>
