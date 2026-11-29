@@ -106,5 +106,51 @@ router.put('/:id/reply', async (req, res) => {
         res.status(500).json({ message: 'Failed to send reply.' });
     }
 });
+// ==========================================
+// DELETE SUPPORT TICKET (STRICTLY ADMIN ONLY)
+// ==========================================
+router.delete('/:id', async (req, res) => {
+    try {
+        const requesterRole = String(
+            req.query.requesterRole ||
+            (req.body && req.body.requesterRole) ||
+            req.headers['x-user-role'] ||
+            ''
+        ).toLowerCase().trim();
 
+        if (requesterRole !== 'admin') {
+            return res.status(403).json({
+                message: 'Access denied. Only Administrators are permitted to delete support tickets.'
+            });
+        }
+
+        const mongooseRef = require('mongoose');
+        if (!mongooseRef.Types.ObjectId.isValid(req.params.id)) {
+            return res.status(400).json({ message: 'Invalid support ticket ID.' });
+        }
+
+        const SupportModel =
+            mongooseRef.models.Support ||
+            mongooseRef.models.support ||
+            mongooseRef.models.SupportTicket ||
+            mongooseRef.models.Ticket ||
+            Object.values(mongooseRef.models).find(m => m.schema && m.schema.path('adminReply'));
+
+        if (!SupportModel) {
+            return res.status(500).json({ message: 'Support model is not initialized.' });
+        }
+
+        const deletedTicket = await SupportModel.findByIdAndDelete(req.params.id);
+        if (!deletedTicket) {
+            return res.status(404).json({ message: 'Support ticket not found.' });
+        }
+
+        res.status(200).json({
+            message: 'Support ticket has been permanently deleted.'
+        });
+    } catch (error) {
+        console.error('Error deleting support ticket:', error);
+        res.status(500).json({ message: 'Server error while deleting support ticket.' });
+    }
+});
 module.exports = router;

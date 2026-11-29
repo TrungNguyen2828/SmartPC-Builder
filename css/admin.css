@@ -498,7 +498,6 @@ body {
     background-color: #eff6ff;
 }
 
-/* Highlight Low Stock tab softly when alerts exist */
 .order-tab-btn.inv-tab-has-alert:not(.active-order-tab) {
     border-color: #fdba74;
     background-color: #fff7ed;
@@ -792,15 +791,19 @@ body {
     cursor: not-allowed;
 }
 
-/* Order Action Buttons */
-.order-actions-group {
+/* Action Groups & Admin-Only Delete Buttons (Orders, Support, Users) */
+.order-actions-group,
+.user-actions-group,
+.ticket-reply-actions {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     flex-wrap: nowrap;
 }
 
-.order-actions-group button {
+.order-actions-group button,
+.user-actions-group button,
+.ticket-reply-actions button {
     margin-right: 0;
 }
 
@@ -862,8 +865,10 @@ body {
     background-color: #0284c7;
 }
 
-.btn-delete-order {
-    padding: 7px 11px;
+.btn-delete-order,
+.btn-delete-ticket,
+.btn-delete-user {
+    padding: 7px 12px;
     border-radius: 5px;
     border: 1px solid #fecaca;
     background-color: #fef2f2;
@@ -871,14 +876,27 @@ body {
     font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     transition: all 0.2s ease;
     white-space: nowrap;
 }
 
-.btn-delete-order:hover {
+.btn-delete-order:hover,
+.btn-delete-ticket:hover,
+.btn-delete-user:hover {
     background-color: #ef4444;
     border-color: #ef4444;
     color: #ffffff;
+}
+
+.btn-delete-user:disabled,
+.btn-delete-user:disabled:hover {
+    background-color: #f1f5f9;
+    border-color: #e2e8f0;
+    color: #94a3b8;
+    cursor: not-allowed;
 }
 
 .archived-tag-pill {

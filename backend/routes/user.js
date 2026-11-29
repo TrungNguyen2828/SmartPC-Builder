@@ -154,5 +154,65 @@ router.put('/:id/role', async (req, res) => {
         res.status(500).json({ message: 'Server error while updating role.' });
     }
 });
+// ==========================================
+// DELETE USER ACCOUNT (STRICTLY ADMIN ONLY)
+// ==========================================
+router.delete('/:id', async (req, res) => {
+    try {
+        const requesterRole = String(
+            req.query.requesterRole ||
+            (req.body && req.body.requesterRole) ||
+            req.headers['x-user-role'] ||
+            ''
+        ).toLowerCase().trim();
 
+        const requesterId = String(
+            req.query.requesterId ||
+            (req.body && req.body.requesterId) ||
+            ''
+        ).trim();
+
+        if (requesterRole !== 'admin') {
+            return res.status(403).json({
+                message: 'Access denied. Only Administrators are permitted to delete user accounts.'
+            });
+        }
+
+        if (requesterId && requesterId === String(req.params.id)) {
+            return res.status(400).json({
+                message: 'You cannot delete your own active Administrator account.'
+            });
+        }
+
+        const mongooseRef = require('mongoose');
+        if (!mongooseRef.Types.ObjectId.isValid(req.params.id)) {
+            return res.status(400).json({ message: 'Invalid user ID.' });
+        }
+
+        const UserModel =
+            mongooseRef.models.user ||
+            mongooseRef.models.User ||
+            require('../models/user');
+
+        const targetUser = await UserModel.findById(req.params.id);
+        if (!targetUser) {
+            return res.status(404).json({ message: 'User account not found.' });
+        }
+
+        if (String(targetUser.role || '').toLowerCase().trim() === 'admin') {
+            return res.status(400).json({
+                message: 'Cannot directly delete an Administrator account. Please change their role to Staff or Customer first.'
+            });
+        }
+
+        await UserModel.findByIdAndDelete(req.params.id);
+
+        res.status(200).json({
+            message: `Account "${targetUser.fullname || targetUser.email}" has been permanently deleted.`
+        });
+    } catch (error) {
+        console.error('Error deleting user:', error);
+        res.status(500).json({ message: 'Server error while deleting user account.' });
+    }
+});
 module.exports = router;

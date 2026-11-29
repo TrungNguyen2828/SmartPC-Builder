@@ -3,168 +3,462 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Profile - SmartPC Builder</title>
+    <title>SmartPC Builder - My Profile &amp; Orders</title>
+
+    <!-- FontAwesome Icon Library -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="../css/home.css">
     <link rel="stylesheet" href="../css/profile.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/support-chat.css">
+    <link rel="stylesheet" href="../css/back-to-top.css">
     <link rel="stylesheet" href="../css/notify.css">
 </head>
 <body>
 
-    <!-- Header Navigation -->
-    <header class="profile-header">
-        <div class="header-container">
-            <a href="home.html" class="logo">SmartPC Builder</a>
-            <a href="home.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Store</a>
+    <!-- 1. HEADER / NAVBAR -->
+    <header class="navbar">
+        <a href="home.html" class="logo">SmartPC Builder</a>
+
+        <!-- Global Search Bar -->
+        <div class="nav-search-wrapper">
+            <form id="navbarSearchForm" class="nav-search-form" autocomplete="off">
+                <i class="fa-solid fa-magnifying-glass nav-search-icon"></i>
+                <input type="text" id="navbarSearchInput" class="nav-search-input" placeholder="Search parts, brands, sockets...">
+                <button type="submit" class="nav-search-btn">Search</button>
+            </form>
+            <div id="navbarSearchDropdown" class="nav-search-dropdown"></div>
+        </div>
+
+        <div class="nav-right">
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="category.html?type=All" class="category-link">All Categories</a></li>
+                <li><a href="category.html?type=CPU" class="category-link">CPU</a></li>
+                <li><a href="category.html?type=Mainboard" class="category-link">Mainboard</a></li>
+                <li><a href="category.html?type=RAM" class="category-link">RAM</a></li>
+                <li><a href="category.html?type=VGA" class="category-link">VGA (GPU)</a></li>
+                <li><a href="category.html?type=Power%20Supply" class="category-link">Power Supply</a></li>
+                <li><a href="pc-builder.html">Build PC</a></li>
+            </ul>
+
+            <!-- Guest Menu -->
+            <div id="guest-menu" class="guest-menu">
+                <div class="guest-avatar-container">
+                    <i class="fa-regular fa-user guest-icon"></i>
+                    <div class="guest-text">
+                        <span class="guest-text-top">Login/Register</span>
+                        <span class="guest-text-bottom">Account <i class="fa-solid fa-caret-down"></i></span>
+                    </div>
+                    <div class="guest-dropdown">
+                        <a href="login.html" class="btn-guest-dropdown btn-login-dropdown">Login</a>
+                        <a href="register.html" class="btn-guest-dropdown btn-register-dropdown">Create Account</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Menu -->
+            <div id="user-menu" class="user-menu">
+                <div class="avatar-container">
+                    <img src="https://ui-avatars.com/api/?name=User&background=2563eb&color=fff" alt="User Avatar" class="user-avatar" id="userAvatar">
+                    <span id="userNameDisplay" class="user-name-display"></span>
+                    <div class="dropdown-menu">
+                        <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+                        <a href="admin.html" id="adminMenuLink"><i class="fa-solid fa-gear"></i> Admin Panel</a>
+                        <a href="#" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
         </div>
     </header>
 
-    <main class="profile-page-wrapper" id="profileMainContent">
+    <!-- 2. MAIN PROFILE & ORDER HISTORY WORKSPACE -->
+    <main class="profile-main" id="profileWorkspace">
+        <div class="profile-page-header">
+            <h1>My Account &amp; Order History</h1>
+            <p>Manage your delivery details, track hardware shipments, and review order policies</p>
+        </div>
 
-        <!-- Left Column: Account Details -->
-        <section class="profile-container">
-            <h2>Account Details</h2>
-            <form id="profileForm">
-                <div class="form-group">
-                    <label for="email">Email Address (Cannot be changed):</label>
-                    <input type="email" id="email" readonly>
+        <div class="profile-grid">
+            <!-- LEFT COLUMN: ACCOUNT DETAILS & ORDER INQUIRY REPLIES -->
+            <aside class="profile-sidebar-col">
+                <div class="profile-card">
+                    <div class="profile-avatar-box">
+                        <img src="https://ui-avatars.com/api/?name=User&background=2563eb&color=fff" alt="Profile Avatar" id="profileBigAvatar" class="profile-big-avatar">
+                        <div>
+                            <h2 id="profileDisplayName">Customer</h2>
+                            <span id="profileRoleBadge" class="profile-role-pill">CUSTOMER</span>
+                        </div>
+                    </div>
+
+                    <form id="profileUpdateForm" class="profile-form">
+                        <div class="profile-form-group">
+                            <label for="prof-fullname">Full Name</label>
+                            <input type="text" id="prof-fullname" placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="profile-form-group">
+                            <label for="prof-email">Email Address (Login ID)</label>
+                            <input type="email" id="prof-email" readonly>
+                        </div>
+
+                        <div class="profile-form-group">
+                            <label for="prof-phone">Phone Number</label>
+                            <input type="tel" id="prof-phone" placeholder="e.g., 0901 234 567">
+                        </div>
+
+                        <div class="profile-form-group">
+                            <label for="prof-address">Default Delivery Address</label>
+                            <textarea id="prof-address" rows="3" placeholder="Street address, Ward, District, City..."></textarea>
+                        </div>
+
+                        <button type="submit" id="saveProfileBtn" class="btn-save-profile">
+                            <i class="fa-solid fa-floppy-disk"></i> Save Profile Changes
+                        </button>
+                    </form>
                 </div>
 
-                <div class="form-group">
-                    <label for="username">Full Name:</label>
-                    <input type="text" id="username" placeholder="Enter your name">
+                <!-- RECENT ORDER SUPPORT REPLIES -->
+                <div class="profile-card">
+                    <div class="profile-subcard-header">
+                        <h3><i class="fa-solid fa-headset"></i> My Support Inquiries</h3>
+                        <button type="button" id="refreshInquiriesBtn" class="btn-mini-refresh" title="Refresh replies">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </button>
+                    </div>
+                    <div id="profileInquiriesList" class="profile-inquiries-list">
+                        <p class="profile-muted-text">Loading support messages...</p>
+                    </div>
                 </div>
+            </aside>
 
-                <div class="form-group">
-                    <label for="phone">Phone Number:</label>
-                    <input type="tel" id="phone" placeholder="Enter your phone number">
-                </div>
+            <!-- RIGHT COLUMN: ORDER HISTORY & CANCELLATION POLICY -->
+            <section class="profile-orders-col">
+                <div class="profile-card">
+                    <div class="orders-section-top">
+                        <div>
+                            <h2>Order History &amp; Tracking</h2>
+                            <p class="orders-section-sub">Track build progress, QR deposit receipts, and 36-month hardware warranty</p>
+                        </div>
+                        <button type="button" id="refreshOrdersBtn" class="btn-refresh-orders">
+                            <i class="fa-solid fa-arrows-rotate"></i> Refresh
+                        </button>
+                    </div>
 
-                <div class="form-group">
-                    <label for="address">Address:</label>
-                    <textarea id="address" rows="3" placeholder="Enter your address"></textarea>
-                </div>
+                    <!-- OFFICIAL CANCELLATION POLICY BANNER -->
+                    <div class="cancellation-policy-banner">
+                        <div class="policy-banner-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <div class="policy-banner-content">
+                            <strong>Order Cancellation &amp; Refund Policy:</strong>
+                            <ul>
+                                <li><strong>Free Cancellation (Pending Only):</strong> You can cancel any order immediately while its status is <strong>Pending</strong>. Upfront 30% QR deposits or full transfers are automatically queued for refund (3–5 business days).</li>
+                                <li><strong>Locked Once In Progress:</strong> Orders marked <strong>Processing</strong>, <strong>Shipped</strong>, or <strong>Delivered</strong> cannot be self-cancelled because rig assembly or courier dispatch has begun. Use <strong>Ask About Order</strong> if you need urgent support.</li>
+                            </ul>
+                        </div>
+                    </div>
 
-                <button type="submit" class="btn-save">Save Changes</button>
-            </form>
-        </section>
+                    <!-- ORDER STATUS FILTER TABS -->
+                    <div class="profile-order-tabs" id="profileOrderTabs">
+                        <button type="button" class="prof-tab-btn active-prof-tab" data-prof-tab="all">
+                            All Orders <span class="prof-tab-count" id="prof-count-all">0</span>
+                        </button>
+                        <button type="button" class="prof-tab-btn" data-prof-tab="pending">
+                            Pending <span class="prof-tab-count" id="prof-count-pending">0</span>
+                        </button>
+                        <button type="button" class="prof-tab-btn" data-prof-tab="progress">
+                            In Progress <span class="prof-tab-count" id="prof-count-progress">0</span>
+                        </button>
+                        <button type="button" class="prof-tab-btn" data-prof-tab="delivered">
+                            Delivered <span class="prof-tab-count" id="prof-count-delivered">0</span>
+                        </button>
+                        <button type="button" class="prof-tab-btn" data-prof-tab="cancelled">
+                            Cancelled <span class="prof-tab-count" id="prof-count-cancelled">0</span>
+                        </button>
+                    </div>
 
-        <!-- Right Column: Order History + Support Inquiries -->
-        <div class="profile-right-column">
-            <section class="orders-container">
-                <h2>My Order &amp; Payment History</h2>
-
-                <div class="cancellation-policy-banner">
-                    <strong><i class="fa-solid fa-circle-info"></i> Cancellation Policy:</strong>
-                    Orders can only be cancelled directly while in <strong>Pending</strong> status. Any QR deposit paid on a cancelled order is automatically queued for refund within 3–5 business days. Once an order moves to <strong>Processing</strong> or <strong>Shipped</strong>, self-cancellation is locked — use the <strong>Ask</strong> button to contact support.
-                </div>
-
-                <div class="table-responsive">
-                    <table class="order-table">
-                        <thead>
-                            <tr>
-                                <th>Order ID &amp; Date</th>
-                                <th>Payment &amp; QR Ref</th>
-                                <th>Total</th>
-                                <th>Status</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="userOrdersBody">
-                            <tr>
-                                <td colspan="5" class="orders-status-msg">Loading your orders...</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <!-- Customer Support & Order Inquiry History -->
-            <section class="orders-container support-history-section">
-                <h2>My Support &amp; Order Inquiries</h2>
-                <div id="userSupportList" class="user-support-list">
-                    <p class="orders-status-msg">Loading your support inquiries...</p>
+                    <!-- ORDERS LIST CONTAINER -->
+                    <div id="customerOrdersList" class="customer-orders-list">
+                        <p class="profile-muted-text">Loading your orders...</p>
+                    </div>
                 </div>
             </section>
         </div>
-
     </main>
 
-    <!-- MODAL 1: ORDER DETAILS & PAYMENT TRANSACTION HISTORY -->
-    <div id="order-detail-modal" class="profile-modal">
-        <div class="profile-modal-content">
+    <!-- 3. ORDER DETAILS & RECEIPT MODAL -->
+    <div id="profileOrderDetailModal" class="profile-modal">
+        <div class="profile-modal-card profile-modal-wide">
             <div class="profile-modal-header">
-                <h3 id="detail-modal-title">Order Details</h3>
-                <button type="button" id="closeDetailModalBtn" class="profile-modal-close" aria-label="Close modal">&times;</button>
+                <div class="profile-modal-title-wrap">
+                    <h3 id="profDetailModalTitle">Order Details</h3>
+                    <span id="profDetailStatusPill" class="order-status-pill">Pending</span>
+                </div>
+                <button type="button" id="closeProfDetailModalBtn" class="profile-modal-close" aria-label="Close modal">&times;</button>
             </div>
-            <div id="detail-modal-body" class="profile-modal-body"></div>
+            <div id="profDetailModalBody" class="profile-modal-body"></div>
+            <div class="profile-modal-footer">
+                <button type="button" id="dismissProfDetailModalBtn" class="btn-modal-primary">Close</button>
+            </div>
         </div>
     </div>
 
-    <!-- MODAL 2: CANCEL ORDER CONFIRMATION -->
-    <div id="cancel-order-modal" class="profile-modal">
-        <div class="profile-modal-content profile-modal-small">
-            <div class="profile-modal-header">
-                <h3>Cancel Order</h3>
-                <button type="button" id="closeCancelModalBtn" class="profile-modal-close" aria-label="Close modal">&times;</button>
+    <!-- 4. CANCEL ORDER CONFIRMATION MODAL (PENDING ORDERS ONLY) -->
+    <div id="cancelOrderModal" class="profile-modal">
+        <div class="profile-modal-card">
+            <div class="profile-modal-header profile-modal-header-danger">
+                <div class="profile-modal-title-wrap">
+                    <h3><i class="fa-solid fa-ban"></i> Cancel Pending Order</h3>
+                </div>
+                <button type="button" id="closeCancelModalBtn" class="profile-modal-close" aria-label="Close cancel modal">&times;</button>
             </div>
-            <div class="profile-modal-body">
-                <p id="cancel-order-info" class="cancel-order-info"></p>
-                <div class="form-group">
-                    <label for="cancel-reason-select">Reason for cancellation:</label>
-                    <select id="cancel-reason-select" class="cancel-select">
-                        <option value="Changed my mind">Changed my mind</option>
-                        <option value="Want to modify PC components">Want to modify PC components</option>
-                        <option value="Found a better alternative">Found a better alternative</option>
-                        <option value="Incorrect shipping information">Incorrect shipping information</option>
-                        <option value="Other">Other</option>
+
+            <form id="cancelOrderForm" class="profile-modal-body">
+                <input type="hidden" id="cancelTargetOrderId">
+                <p id="cancelOrderSummaryText" class="modal-lead-text"></p>
+                <div id="cancelRefundNoticeBox" class="cancel-refund-notice"></div>
+
+                <div class="profile-form-group">
+                    <label for="cancelReasonSelect">Select Cancellation Reason</label>
+                    <select id="cancelReasonSelect" required>
+                        <option value="Changed PC hardware configuration">Changed PC hardware configuration</option>
+                        <option value="Want to change payment method">Want to change payment method</option>
+                        <option value="Ordered by mistake">Ordered by mistake</option>
+                        <option value="Want to apply different components from PC Builder">Want to apply different components from PC Builder</option>
+                        <option value="Other">Other reason (specify below)</option>
                     </select>
                 </div>
-                <div class="form-group">
-                    <label for="cancel-reason-note">Additional note (Optional):</label>
-                    <textarea id="cancel-reason-note" rows="2" placeholder="Add any additional details..."></textarea>
+
+                <div class="profile-form-group">
+                    <label for="cancelCustomNote">Additional Note (Optional)</label>
+                    <textarea id="cancelCustomNote" rows="2" placeholder="Add any details regarding your cancellation..."></textarea>
                 </div>
-                <div class="cancel-modal-actions">
-                    <button type="button" id="dismissCancelBtn" class="btn-modal-secondary">Keep Order</button>
-                    <button type="button" id="confirmCancelOrderBtn" class="btn-modal-danger">Confirm Cancellation</button>
+
+                <div class="profile-modal-actions">
+                    <button type="button" id="abortCancelModalBtn" class="btn-modal-secondary">Keep My Order</button>
+                    <button type="submit" id="confirmCancelOrderBtn" class="btn-modal-danger">
+                        <i class="fa-solid fa-circle-xmark"></i> Confirm Cancellation
+                    </button>
                 </div>
-            </div>
+            </form>
         </div>
     </div>
 
-    <!-- MODAL 3: ASK ABOUT AN ORDER -->
-    <div id="order-inquiry-modal" class="profile-modal">
-        <div class="profile-modal-content profile-modal-small">
+    <!-- 5. ASK ABOUT ORDER MODAL (DIRECT ORDER INQUIRY) -->
+    <div id="orderInquiryModal" class="profile-modal">
+        <div class="profile-modal-card">
             <div class="profile-modal-header">
-                <h3>Ask About Your Order</h3>
-                <button type="button" id="closeInquiryModalBtn" class="profile-modal-close" aria-label="Close modal">&times;</button>
+                <div class="profile-modal-title-wrap">
+                    <h3><i class="fa-solid fa-comments"></i> Ask Support About Order</h3>
+                </div>
+                <button type="button" id="closeInquiryModalBtn" class="profile-modal-close" aria-label="Close inquiry modal">&times;</button>
             </div>
-            <div class="profile-modal-body">
-                <p id="inquiry-order-label" class="cancel-order-info"></p>
-                <form id="orderInquiryForm">
-                    <div class="form-group">
-                        <label for="inquiry-topic">Topic:</label>
-                        <select id="inquiry-topic" class="cancel-select">
-                            <option value="Delivery & Shipping Time">Delivery &amp; Shipping Time</option>
-                            <option value="QR Deposit & Payment Verification">QR Deposit &amp; Payment Verification</option>
-                            <option value="Modify Components or Address">Modify Components or Address</option>
-                            <option value="Cancellation / Refund Request">Cancellation / Refund Request</option>
-                            <option value="Warranty & Technical Support">Warranty &amp; Technical Support</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="inquiry-message">Your Question:</label>
-                        <textarea id="inquiry-message" rows="4" placeholder="Describe your question about this order..." required></textarea>
-                    </div>
-                    <div class="cancel-modal-actions">
-                        <button type="button" id="cancelInquiryBtn" class="btn-modal-secondary">Close</button>
-                        <button type="submit" id="submitInquiryBtn" class="btn-modal-primary">Send to Support</button>
-                    </div>
-                </form>
-            </div>
+
+            <form id="orderInquiryForm" class="profile-modal-body">
+                <input type="hidden" id="inquiryOrderShortId">
+                <div class="profile-form-group">
+                    <label for="inquiryOrderDisplay">Order Reference</label>
+                    <input type="text" id="inquiryOrderDisplay" readonly>
+                </div>
+
+                <div class="profile-form-group">
+                    <label for="inquiryTopicSelect">Inquiry Topic</label>
+                    <select id="inquiryTopicSelect" required>
+                        <option value="Delivery &amp; Order Status">Delivery &amp; Order Status</option>
+                        <option value="Special Modification / Refund Request">Special Modification / Refund Request</option>
+                        <option value="QR Deposit &amp; Payment Verification">QR Deposit &amp; Payment Verification</option>
+                        <option value="36-Month Official Warranty Support">36-Month Official Warranty Support</option>
+                    </select>
+                </div>
+
+                <div class="profile-form-group">
+                    <label for="inquiryMessageInput">Your Message</label>
+                    <textarea id="inquiryMessageInput" rows="4" placeholder="Describe how our support team can assist with this order..." required></textarea>
+                </div>
+
+                <div class="profile-modal-actions">
+                    <button type="button" id="cancelInquiryModalBtn" class="btn-modal-secondary">Cancel</button>
+                    <button type="submit" id="submitOrderInquiryBtn" class="btn-modal-primary">
+                        <i class="fa-solid fa-paper-plane"></i> Send Order Inquiry
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 
+    <!-- 6. PROFESSIONAL 4-COLUMN FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="home.html" class="footer-brand-logo">
+                        <i class="fa-solid fa-desktop"></i> SmartPC Builder
+                    </a>
+                    <p class="footer-brand-desc">
+                        Your ultimate destination for building custom, high-performance gaming PCs and professional workstations with real-time compatibility verification.
+                    </p>
+                    <div class="footer-guarantee-pill">
+                        <i class="fa-solid fa-shield-halved"></i> 100% Genuine Hardware Guaranteed
+                    </div>
+                    <div class="footer-socials">
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Shop &amp; Builder</h4>
+                    <ul class="footer-nav-list">
+                        <li><a href="pc-builder.html"><i class="fa-solid fa-chevron-right"></i> Custom PC Builder</a></li>
+                        <li><a href="category.html?type=All"><i class="fa-solid fa-chevron-right"></i> All Components</a></li>
+                        <li><a href="category.html?type=CPU"><i class="fa-solid fa-chevron-right"></i> Processors (CPU)</a></li>
+                        <li><a href="category.html?type=Mainboard"><i class="fa-solid fa-chevron-right"></i> Motherboards</a></li>
+                        <li><a href="category.html?type=VGA"><i class="fa-solid fa-chevron-right"></i> Graphics Cards (VGA)</a></li>
+                        <li><a href="category.html?type=Power%20Supply"><i class="fa-solid fa-chevron-right"></i> Power Supplies (PSU)</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Customer Care</h4>
+                    <ul class="footer-nav-list">
+                        <li><a href="profile.html"><i class="fa-solid fa-chevron-right"></i> Order History &amp; Tracking</a></li>
+                        <li><a href="cart.html"><i class="fa-solid fa-chevron-right"></i> Shopping Cart</a></li>
+                        <li><a href="#" data-footer-policy="deposit"><i class="fa-solid fa-chevron-right"></i> 30% QR Deposit Policy</a></li>
+                        <li><a href="#" data-footer-policy="warranty"><i class="fa-solid fa-chevron-right"></i> 36-Month Official Warranty</a></li>
+                        <li><a href="#" data-footer-policy="shipping"><i class="fa-solid fa-chevron-right"></i> Shipping &amp; Free Cancellation</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="footer-contact-list">
+                        <li class="footer-contact-item">
+                            <span class="footer-contact-icon"><i class="fa-solid fa-location-dot"></i></span>
+                            <div>
+                                <span class="footer-contact-label">Showroom Address</span>
+                                <span>160 30/4 Street, Ninh Kieu District, Can Tho City, Vietnam</span>
+                            </div>
+                        </li>
+                        <li class="footer-contact-item">
+                            <span class="footer-contact-icon"><i class="fa-solid fa-phone-volume"></i></span>
+                            <div>
+                                <span class="footer-contact-label">Sales &amp; Tech Hotline</span>
+                                <a href="tel:+8418006868">+84 1800-6868 (Toll-Free)</a>
+                            </div>
+                        </li>
+                        <li class="footer-contact-item">
+                            <span class="footer-contact-icon"><i class="fa-solid fa-envelope"></i></span>
+                            <div>
+                                <span class="footer-contact-label">Support Email</span>
+                                <a href="mailto:support@smartpcbuilder.com">support@smartpcbuilder.com</a>
+                            </div>
+                        </li>
+                        <li class="footer-contact-item">
+                            <span class="footer-contact-icon"><i class="fa-regular fa-clock"></i></span>
+                            <div>
+                                <span class="footer-contact-label">Working Hours</span>
+                                <span>Mon – Sun: 8:00 AM – 9:00 PM</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-partners-bar">
+                <span class="footer-partners-title">Authorized Hardware Partner:</span>
+                <span class="footer-partner-chip">INTEL</span>
+                <span class="footer-partner-chip">AMD</span>
+                <span class="footer-partner-chip">NVIDIA</span>
+                <span class="footer-partner-chip">ASUS</span>
+                <span class="footer-partner-chip">MSI</span>
+                <span class="footer-partner-chip">GIGABYTE</span>
+                <span class="footer-partner-chip">CORSAIR</span>
+            </div>
+
+            <div class="footer-bottom-bar">
+                <p>&copy; 2026 SmartPC Builder. All rights reserved.</p>
+                <div class="footer-payment-badges">
+                    <span class="payment-method-pill"><i class="fa-solid fa-qrcode"></i> QR Bank Transfer</span>
+                    <span class="payment-method-pill"><i class="fa-solid fa-truck-fast"></i> Cash on Delivery (COD)</span>
+                    <span class="payment-method-pill"><i class="fa-brands fa-cc-visa"></i> Visa</span>
+                    <span class="payment-method-pill"><i class="fa-brands fa-cc-mastercard"></i> MasterCard</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 7. FLOATING CART AVATAR -->
+    <a href="cart.html" class="floating-cart" title="View Cart">
+        <div class="floating-avatar">
+            <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+        <span class="cart-badge" id="floating-cart-badge">0</span>
+    </a>
+
+    <!-- 8. BACK TO TOP BUTTON -->
+    <button type="button" id="backToTopBtn" class="back-to-top-btn" title="Back to Top" aria-label="Scroll back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- 9. CUSTOMER SUPPORT CHAT WIDGET -->
+    <button type="button" id="chatLauncherBtn" class="chat-launcher-btn" aria-label="Open customer support chat">
+        <i class="fa-solid fa-headset"></i>
+        <span>Support Chat</span>
+    </button>
+
+    <div id="chatWidgetPanel" class="chat-widget-panel">
+        <div class="chat-widget-header">
+            <div>
+                <h4>Customer Support</h4>
+                <p>Messages are sent directly to our Admin team</p>
+            </div>
+            <button type="button" id="closeChatBtn" class="chat-close-btn" aria-label="Close chat">&times;</button>
+        </div>
+
+        <div class="chat-tabs">
+            <button type="button" class="chat-tab-btn active-tab" data-chat-tab="chat-tab-new">New Message</button>
+            <button type="button" class="chat-tab-btn" data-chat-tab="chat-tab-history">My Messages</button>
+        </div>
+
+        <div id="chat-tab-new" class="chat-tab-content active-content">
+            <form id="homeChatForm">
+                <div class="chat-form-group">
+                    <label for="chat-name">Your Name</label>
+                    <input type="text" id="chat-name" placeholder="Enter your full name" required>
+                </div>
+                <div class="chat-form-group">
+                    <label for="chat-email">Your Email</label>
+                    <input type="email" id="chat-email" placeholder="Enter your email address" required>
+                </div>
+                <div class="chat-form-group">
+                    <label for="chat-subject">Subject</label>
+                    <input type="text" id="chat-subject" placeholder="e.g., Question about PC compatibility" required>
+                </div>
+                <div class="chat-form-group">
+                    <label for="chat-message">Message</label>
+                    <textarea id="chat-message" rows="3" placeholder="How can we help you today?" required></textarea>
+                </div>
+                <button type="submit" id="sendChatBtn" class="btn-send-chat">Send Message</button>
+            </form>
+        </div>
+
+        <div id="chat-tab-history" class="chat-tab-content">
+            <div id="chatHistoryList"></div>
+        </div>
+    </div>
+
+    <!-- External JS -->
     <script src="js/notify.js"></script>
+    <script src="js/navbar-search.js"></script>
+    <script src="js/footer.js"></script>
+    <script src="js/back-to-top.js"></script>
+    <script src="js/support-chat.js"></script>
     <script src="js/profile.js"></script>
+
 </body>
 </html>

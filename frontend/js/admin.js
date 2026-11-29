@@ -102,7 +102,6 @@ function applyRolePermissions() {
         kpiGrid.classList.toggle('is-staff-grid', !isAdmin);
     }
 
-    // Hide all Admin-only UI elements (Sidebar items + Revenue KPI card) for Staff
     document.querySelectorAll('[data-role="admin"]').forEach(el => {
         if (!isAdmin) {
             el.classList.add('is-hidden-role');
@@ -289,7 +288,6 @@ function bindKpiCardEvents() {
     if (stockCard) {
         stockCard.addEventListener('click', () => {
             if (isCurrentUserAdmin()) {
-                // Jump straight to Product Inventory and filter Low & Out of Stock items
                 activateInventoryTabProgrammatically('low-stock');
                 switchToSection('inventory-section');
                 return;
@@ -736,7 +734,6 @@ function renderFilteredProducts() {
         const isPreorder = product.availability === 'Pre-order';
         const stockQty = product.stock !== undefined ? Number(product.stock) : 10;
 
-        // 1. Tab filter
         if (activeInventoryTab === 'low-stock' && (isPreorder || stockQty > LOW_STOCK_THRESHOLD)) {
             return false;
         }
@@ -750,12 +747,10 @@ function renderFilteredProducts() {
             return false;
         }
 
-        // 2. Category dropdown filter
         if (!matchesInventoryCategory(product.category, inventoryCategoryFilter)) {
             return false;
         }
 
-        // 3. Instant text search (name, brand, category, socket, RAM type)
         if (queryLower) {
             const haystack = [
                 product.name,
@@ -1427,7 +1422,10 @@ async function handleAdminOrderDelete(orderId, shortId, customerName) {
         const roleParam = encodeURIComponent(currentDashboardUser.role);
         const response = await fetch(`http://localhost:5001/api/orders/${orderId}?requesterRole=${roleParam}`, {
             method: 'DELETE',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json',
+                'x-user-role': currentDashboardUser.role
+            },
             body: JSON.stringify({ requesterRole: currentDashboardUser.role })
         });
         const data = await response.json();
@@ -1449,7 +1447,7 @@ async function handleAdminOrderDelete(orderId, shortId, customerName) {
 }
 
 // ==========================================
-// 4. CUSTOMER SUPPORT CENTER (ADMIN & STAFF)
+// 4. CUSTOMER SUPPORT CENTER (REPLY + ADMIN-ONLY DELETE)
 // ==========================================
 async function fetchAndRenderSupportTickets() {
     const listContainer = document.getElementById('supportTicketList');
@@ -1469,6 +1467,8 @@ async function fetchAndRenderSupportTickets() {
             return;
         }
 
+        const isAdmin = isCurrentUserAdmin();
+
         tickets.forEach(ticket => {
             const card = document.createElement('div');
             card.className = 'ticket-admin-card';
@@ -1478,6 +1478,10 @@ async function fetchAndRenderSupportTickets() {
             const statusBadgeClass = ticket.status === 'Resolved'
                 ? 'badge-instock'
                 : (ticket.status === 'Replied' ? 'badge-preorder' : 'badge-outofstock');
+
+            const deleteTicketBtnHtml = isAdmin
+                ? `<button type="button" class="btn-delete-ticket" title="Admin Only: Permanently delete support ticket"><i class="fa-solid fa-trash-can"></i> Delete</button>`
+                : '';
 
             card.innerHTML = `
                 <div class="ticket-admin-top">
@@ -1498,7 +1502,10 @@ async function fetchAndRenderSupportTickets() {
                             <option value="Replied" ${ticket.status !== 'Resolved' ? 'selected' : ''}>Mark as Replied</option>
                             <option value="Resolved" ${ticket.status === 'Resolved' ? 'selected' : ''}>Mark as Resolved</option>
                         </select>
-                        <button type="button" class="btn-action btn-update-status btn-send-reply">Send Reply</button>
+                        <div class="ticket-reply-actions">
+                            <button type="button" class="btn-action btn-update-status btn-send-reply">Send Reply</button>
+                            ${deleteTicketBtnHtml}
+                        </div>
                     </div>
                 </div>
             `;
@@ -1541,6 +1548,13 @@ async function fetchAndRenderSupportTickets() {
                 }
             });
 
+            const deleteTicketBtn = card.querySelector('.btn-delete-ticket');
+            if (deleteTicketBtn && isAdmin) {
+                deleteTicketBtn.addEventListener('click', () => {
+                    handleAdminTicketDelete(ticket._id, ticket.subject, ticket.customerName);
+                });
+            }
+
             listContainer.appendChild(card);
         });
     } catch (error) {
@@ -1548,8 +1562,52 @@ async function fetchAndRenderSupportTickets() {
     }
 }
 
+async function handleAdminTicketDelete(ticketId, subject, customerName) {
+    if (!isCurrentUserAdmin()) {
+        SmartNotify.toast('Only Administrators can delete support tickets.', 'error', 'Access Denied');
+        return;
+    }
+
+    const confirmed = await SmartNotify.confirm({
+        title: 'Delete Support Ticket?',
+        message: `Are you sure you want to permanently delete "${subject}" from "${customerName}"? This action cannot be undone.`,
+        confirmText: 'Delete Ticket',
+        cancelText: 'Cancel',
+        danger: true
+    });
+
+    if (!confirmed) return;
+
+    try {
+        const roleParam = encodeURIComponent(currentDashboardUser.role);
+        const response = await fetch(`http://localhost:5001/api/support/${ticketId}?requesterRole=${roleParam}`, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json',
+                'x-user-role': currentDashboardUser.role
+            },
+            body: JSON.stringify({ requesterRole: currentDashboardUser.role })
+        });
+        const data = await response.json();
+
+        if (response.ok) {
+            SmartNotify.toast(data.message || 'Support ticket deleted.', 'success', 'Ticket Removed');
+            fetchAndRenderSupportTickets();
+        } else {
+            SmartNotify.modal({
+                type: 'error',
+                title: 'Delete Blocked',
+                message: data.message || 'Could not delete support ticket.',
+                buttonText: 'Close'
+            });
+        }
+    } catch (error) {
+        SmartNotify.toast('Cannot connect to the server.', 'error', 'Connection Error');
+    }
+}
+
 // ==========================================
-// 5. USER & ROLE MANAGEMENT (ADMIN ONLY)
+// 5. USER & ROLE MANAGEMENT (ROLE UPDATE + ADMIN-ONLY DELETE)
 // ==========================================
 async function fetchAndRenderUsers() {
     const tableBody = document.getElementById('userListBody');
@@ -1569,6 +1627,8 @@ async function fetchAndRenderUsers() {
         }
 
         const currentUserId = currentDashboardUser._id || currentDashboardUser.id;
+        const currentUserEmail = String(currentDashboardUser.email || '').toLowerCase().trim();
+        const isAdmin = isCurrentUserAdmin();
 
         users.forEach(user => {
             const row = document.createElement('tr');
@@ -1577,10 +1637,21 @@ async function fetchAndRenderUsers() {
                 ? 'role-admin'
                 : (normalizedRole === 'staff' ? 'role-staff' : 'role-customer');
 
-            const isSelf = currentUserId && String(currentUserId) === String(user._id);
+            const isSelf =
+                (currentUserId && String(currentUserId) === String(user._id)) ||
+                (currentUserEmail && currentUserEmail === String(user.email || '').toLowerCase().trim());
+            const isTargetAdmin = normalizedRole === 'admin';
+            const displayUserName = user.fullname || user.username || 'User';
+
+            let deleteUserBtnHtml = '';
+            if (isAdmin && !isSelf) {
+                deleteUserBtnHtml = isTargetAdmin
+                    ? `<button type="button" class="btn-delete-user" disabled title="Change role to Staff or Customer first before deleting"><i class="fa-solid fa-trash-can"></i> Delete</button>`
+                    : `<button type="button" class="btn-delete-user" title="Admin Only: Permanently delete user account"><i class="fa-solid fa-trash-can"></i> Delete</button>`;
+            }
 
             row.innerHTML = `
-                <td class="product-name-cell">${escapeAdminHtml(user.fullname || user.username || 'N/A')}</td>
+                <td class="product-name-cell">${escapeAdminHtml(displayUserName)}</td>
                 <td>${escapeAdminHtml(user.email)}</td>
                 <td><span class="role-pill ${roleClass}">${escapeAdminHtml(normalizedRole)}</span></td>
                 <td>
@@ -1591,9 +1662,12 @@ async function fetchAndRenderUsers() {
                     </select>
                 </td>
                 <td>
-                    <button type="button" class="btn-action btn-update-status btn-save-role" ${isSelf ? 'disabled' : ''}>
-                        ${isSelf ? 'Current Admin' : 'Save Role'}
-                    </button>
+                    <div class="user-actions-group">
+                        <button type="button" class="btn-action btn-update-status btn-save-role" ${isSelf ? 'disabled' : ''}>
+                            ${isSelf ? 'Current Admin' : 'Save Role'}
+                        </button>
+                        ${deleteUserBtnHtml}
+                    </div>
                 </td>
             `;
 
@@ -1614,7 +1688,7 @@ async function fetchAndRenderUsers() {
                         const data = await res.json();
 
                         if (res.ok) {
-                            SmartNotify.toast(`Updated ${user.fullname || user.email} to "${selectedRole.toUpperCase()}".`, 'success', 'Role Saved');
+                            SmartNotify.toast(`Updated ${displayUserName} to "${selectedRole.toUpperCase()}".`, 'success', 'Role Saved');
                             fetchAndRenderUsers();
                         } else {
                             SmartNotify.toast(data.message || 'Could not update role.', 'error', 'Role Error');
@@ -1625,10 +1699,65 @@ async function fetchAndRenderUsers() {
                 });
             }
 
+            const deleteUserBtn = row.querySelector('.btn-delete-user');
+            if (deleteUserBtn && isAdmin && !isSelf && !isTargetAdmin) {
+                deleteUserBtn.addEventListener('click', () => {
+                    handleAdminUserDelete(user._id, displayUserName, user.email);
+                });
+            }
+
             tableBody.appendChild(row);
         });
     } catch (error) {
         tableBody.innerHTML = '<tr><td colspan="5" class="empty-message error-message">Error loading user accounts.</td></tr>';
+    }
+}
+
+async function handleAdminUserDelete(userId, userName, userEmail) {
+    if (!isCurrentUserAdmin()) {
+        SmartNotify.toast('Only Administrators can delete user accounts.', 'error', 'Access Denied');
+        return;
+    }
+
+    const confirmed = await SmartNotify.confirm({
+        title: 'Delete User Account?',
+        message: `Permanently delete account "${userName}" (${userEmail})? Existing order history and store revenue records will remain intact.`,
+        confirmText: 'Delete Account',
+        cancelText: 'Cancel',
+        danger: true
+    });
+
+    if (!confirmed) return;
+
+    try {
+        const roleParam = encodeURIComponent(currentDashboardUser.role);
+        const requesterId = encodeURIComponent(currentDashboardUser._id || currentDashboardUser.id || '');
+        const response = await fetch(`http://localhost:5001/api/users/${userId}?requesterRole=${roleParam}&requesterId=${requesterId}`, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json',
+                'x-user-role': currentDashboardUser.role
+            },
+            body: JSON.stringify({
+                requesterRole: currentDashboardUser.role,
+                requesterId: currentDashboardUser._id || currentDashboardUser.id || ''
+            })
+        });
+        const data = await response.json();
+
+        if (response.ok) {
+            SmartNotify.toast(data.message || 'User account deleted.', 'success', 'Account Removed');
+            fetchAndRenderUsers();
+        } else {
+            SmartNotify.modal({
+                type: 'error',
+                title: 'Delete Blocked',
+                message: data.message || 'Could not delete user account.',
+                buttonText: 'Close'
+            });
+        }
+    } catch (error) {
+        SmartNotify.toast('Cannot connect to server.', 'error', 'Connection Error');
     }
 }
 
