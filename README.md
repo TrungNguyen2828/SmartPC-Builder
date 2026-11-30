@@ -1,4 +1,4 @@
-# SmartPC Builder — Intelligent E-Commerce & Custom PC Configuration Platform
+# Intelligent E-Commerce & Custom PC Configuration Platform
 
 - **Course:** COMP1682 – Final Year Project
 - **Institution:** University of Greenwich (Alliance with FPT Education)
