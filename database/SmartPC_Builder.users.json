@@ -1,0 +1,71 @@
+[{
+  "_id": {
+    "$oid": "6acdbd6505c94571bb0bdd45"
+  },
+  "email": "rannguyen5@gmail.com",
+  "password": "$2b$10$61TIa6kH.7wyuvAgpOMguer5ZJMWVJEYG.VZe4sodmZo.KD7aczK2",
+  "fullname": "Tran Trung Nguyen",
+  "phone": "0344366182",
+  "address": "11",
+  "createdAt": {
+    "$date": "2026-10-13T05:11:01.440Z"
+  },
+  "updatedAt": {
+    "$date": "2026-10-13T05:11:01.440Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6acdc3e300fa1f8fda4f0671"
+  },
+  "email": "admin@gmail.com",
+  "password": "$2b$10$TjJNN23YiEGRhNBEaBvdbuk1W21unS1HN4mw9fIM4ohwj/Stg13K.",
+  "fullname": "admin",
+  "phone": "0344366182",
+  "address": "11",
+  "createdAt": {
+    "$date": "2026-10-13T05:38:43.475Z"
+  },
+  "updatedAt": {
+    "$date": "2026-11-27T14:00:17.162Z"
+  },
+  "__v": 0,
+  "role": "admin"
+},
+{
+  "_id": {
+    "$oid": "6b09914d7e411a39ebad4b2d"
+  },
+  "email": "customer@gmail.com",
+  "password": "$2b$10$h16gnoP7wwSeqDbQIMNgVuwbWSkfXwPaci4UtkgKrFDxMh5oaApIO",
+  "fullname": "Customer",
+  "phone": "0344366182",
+  "address": "11",
+  "role": "customer",
+  "createdAt": {
+    "$date": "2026-11-27T14:18:53.621Z"
+  },
+  "updatedAt": {
+    "$date": "2026-11-29T17:17:54.104Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b0c5ea5fa97180e6a2a3c08"
+  },
+  "email": "staff@gmail.com",
+  "password": "$2b$10$YVrj3t6.2BDRDI7ykwwykOSl6cr7E58ZAy58kjAazXi03iiGbQW1K",
+  "fullname": "staff",
+  "phone": "0344366182",
+  "address": "11",
+  "role": "staff",
+  "createdAt": {
+    "$date": "2026-11-29T17:19:33.713Z"
+  },
+  "updatedAt": {
+    "$date": "2026-11-29T17:19:57.962Z"
+  },
+  "__v": 0
+}]

@@ -1,0 +1,83 @@
+[{
+  "_id": {
+    "$oid": "6b098f077e411a39ebad4b0d"
+  },
+  "user": {
+    "$oid": "6acdc3e300fa1f8fda4f0671"
+  },
+  "customerName": "admin",
+  "customerEmail": "admin@gmail.com",
+  "orderId": "",
+  "source": "Home Chat",
+  "subject": "help me",
+  "message": "hello",
+  "status": "Replied",
+  "adminReply": "hi",
+  "repliedBy": "admin",
+  "repliedAt": {
+    "$date": "2026-11-28T05:14:19.300Z"
+  },
+  "createdAt": {
+    "$date": "2026-11-27T14:09:11.433Z"
+  },
+  "updatedAt": {
+    "$date": "2026-11-28T05:14:19.301Z"
+  },
+  "__v": 0,
+  "productId": "",
+  "productName": ""
+},
+{
+  "_id": {
+    "$oid": "6b098f787e411a39ebad4b15"
+  },
+  "user": {
+    "$oid": "6acdc3e300fa1f8fda4f0671"
+  },
+  "customerName": "admin",
+  "customerEmail": "admin@gmail.com",
+  "orderId": "6B098C60",
+  "source": "Order Inquiry",
+  "subject": "Order #6B098C60: Cancellation / Refund Request",
+  "message": "hello",
+  "status": "Resolved",
+  "adminReply": "hi",
+  "repliedBy": "admin",
+  "repliedAt": {
+    "$date": "2026-11-27T14:13:31.960Z"
+  },
+  "createdAt": {
+    "$date": "2026-11-27T14:11:04.138Z"
+  },
+  "updatedAt": {
+    "$date": "2026-11-27T14:13:31.961Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b0a631b2e3d8f14da38b446"
+  },
+  "user": {
+    "$oid": "6acdc3e300fa1f8fda4f0671"
+  },
+  "customerName": "admin",
+  "customerEmail": "admin@gmail.com",
+  "orderId": "",
+  "productId": "",
+  "productName": "",
+  "source": "Home Chat",
+  "subject": "how are you",
+  "message": "thanks",
+  "status": "Open",
+  "adminReply": "",
+  "repliedBy": "",
+  "repliedAt": null,
+  "createdAt": {
+    "$date": "2026-11-28T05:14:03.081Z"
+  },
+  "updatedAt": {
+    "$date": "2026-11-28T05:14:03.081Z"
+  },
+  "__v": 0
+}]
